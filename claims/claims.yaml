@@ -1,0 +1,1120 @@
+# Claims register: what the Moss docs promise, and the request that tests each promise.
+#
+# RULES
+#  - This file is frozen by the git tag `prereg-v1`. After the tag, NEVER edit an `expect`,
+#    a `quote` or a `request` to make a claim pass. A mismatch is a finding (see PLAN.md, section 9).
+#  - Every `quote` is verbatim from the docs snapshot (.research/llms-full.txt). `lint-claims` checks it.
+#  - kind: claim  = the docs state it, with a quote.   kind: probe = the docs are silent; we record what happens.
+#  - cost: free   = should be refused before any model runs.  cheap = a real call of a fraction of a cent.
+#          task   = creates a real, billed task; needs --allow-tasks.
+#  - explored_before_tag: true = this behavior was already seen in unauthenticated probing on 2026-11-28,
+#    before the tag. It is a regression check, not a prediction, and the report must say so.
+#
+# Variables: {{INDEX}} index name, {{GYM}} gym base URL, {{RUN}} stable run id, {{NONCE}} fresh per invocation,
+#            {{ZERO_TASK}} a well-formed task id that does not exist.
+
+# ============================== INFERENCE: auth, ids, models ==============================
+
+- id: I-AUTH-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  explored_before_tag: true
+  claim: A request with no Authorization token is refused with 401 authentication_error.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'A missing or wrong `Authorization` token'
+  steps:
+    - request: {method: POST, path: /v1/responses, auth: none, json: {model: moss/fastlane-1, input: "Say ok.", max_output_tokens: 16}}
+      expect: {status: 401, error_type: authentication_error}
+
+- id: I-AUTH-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  explored_before_tag: true
+  claim: A wrong project key is refused with 401 authentication_error.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'A missing or wrong `Authorization` token'
+  steps:
+    - request: {method: POST, path: /v1/responses, auth: bad_key, json: {model: moss/fastlane-1, input: "Say ok.", max_output_tokens: 16}}
+      expect: {status: 401, error_type: authentication_error}
+
+- id: I-AUTH-03
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  explored_before_tag: true
+  claim: A bearer token with only one of the two values is refused with 401.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'Send `Authorization: Bearer <project_id>:<project_key>`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, auth: id_only, json: {model: moss/fastlane-1, input: "Say ok.", max_output_tokens: 16}}
+      expect: {status: 401, error_type: authentication_error}
+
+- id: I-AUTH-04
+  area: inference
+  tier: must
+  kind: probe
+  cost: free
+  explored_before_tag: true
+  claim: The errors table shows no `code` for 401. Record whether the live 401 body carries `code` and `request_id`.
+  steps:
+    - request: {method: POST, path: /v1/responses, auth: none, json: {model: moss/fastlane-1, input: "Say ok."}}
+      expect: {status: 401, json_absent: [error.code]}
+
+- id: I-REQID-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  explored_before_tag: true
+  claim: A refused response still carries X-Moss-Request-Id.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'Every response carries `X-Moss-Request-Id`, a refused one included.'
+  steps:
+    - request: {method: POST, path: /v1/responses, auth: garbage, json: {model: moss/fastlane-1, input: "Say ok."}}
+      expect: {status: 401, header_present: [X-Moss-Request-Id]}
+
+- id: I-MODELS-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: GET /v1/models returns an OpenAI-shaped list that includes moss/fastlane-1.
+  doc_url: https://docs.moss.dev/docs/inference/models
+  quote: '`GET /v1/models` returns the models served now, in OpenAI''s list shape.'
+  steps:
+    - request: {method: GET, path: /v1/models}
+      expect: {status: 200, json: {object: list}, json_exists: [data.0.id, data.0.owned_by]}
+
+- id: I-MODELS-02
+  area: inference
+  tier: must
+  kind: probe
+  cost: free
+  explored_before_tag: true
+  claim: The docs show GET /v1/models with an Authorization header. Record what it returns with no token and with a garbage token.
+  steps:
+    - name: no-token
+      request: {method: GET, path: /v1/models, auth: none}
+    - name: garbage-token
+      request: {method: GET, path: /v1/models, auth: garbage}
+
+# ============================== INFERENCE: Responses basics ==============================
+
+- id: I-RESP-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A plain Responses call completes, reports the model that answered and has store false.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '| `store` | Always `false`. |'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Reply with the single word: ok", max_output_tokens: 32}}
+      expect:
+        status: 200
+        json: {status: completed, model: moss/fastlane-1, store: false, object: response}
+        json_exists: [usage.input_tokens, usage.output_tokens]
+        output_item: {type: message}
+        header_present: [X-Moss-Request-Id]
+
+- id: I-RESP-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: With no model field the reply names moss/fastlane-1.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'The current id of the model that answered: `moss/fastlane-1` when you sent none or `moss`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {input: "Reply with the single word: ok", max_output_tokens: 32}}
+      expect: {status: 200, json: {model: moss/fastlane-1}}
+
+- id: I-RESP-03
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: The deprecated alias `moss` works and the reply shows moss/fastlane-1.
+  doc_url: https://docs.moss.dev/docs/inference/models
+  quote: '`moss` still works as a deprecated alias of `moss/fastlane-1`. The reply shows `moss/fastlane-1`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss, input: "Reply with the single word: ok", max_output_tokens: 32}}
+      expect: {status: 200, json: {model: moss/fastlane-1}}
+
+- id: I-RESP-04
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: previous_response_id is refused with 400 unsupported_parameter and the message names the field.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'These return `400` with `type` `invalid_request_error`, `code` `unsupported_parameter`, and a message that names the field:'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", previous_response_id: resp_123}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter, error_message_contains: previous_response_id}
+
+- id: I-RESP-05
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: conversation is refused with 400 unsupported_parameter.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '`previous_response_id` and `conversation`. Nothing is stored, so send the whole conversation in `input`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", conversation: conv_123}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter, error_message_contains: conversation}
+
+- id: I-RESP-06
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A field set to null counts as left out, even one that is otherwise refused.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'A field set to `null` counts as left out.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Reply with the single word: ok", max_output_tokens: 32, previous_response_id: null}}
+      expect: {status: 200, json: {status: completed}}
+
+- id: I-RESP-07
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: A field that is not in the accepted list (max_tool_calls) is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'Any field not listed under [Request](#request), such as `max_tool_calls` or `top_logprobs`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", max_tool_calls: 3}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter, error_message_contains: max_tool_calls}
+
+- id: I-RESP-08
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: instructions given as a list is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'A list returns `400`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", instructions: [{type: input_text, text: "Be brief."}]}}
+      expect: {status: 400, error_type: invalid_request_error}
+
+- id: I-RESP-09
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: text.verbosity other than medium is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '`reasoning` fields other than `effort`, such as `summary`, and `text.verbosity` other than `medium`.'
+  steps:
+    - name: verbosity-low
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", text: {verbosity: low}}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter}
+    - name: reasoning-summary
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", reasoning: {summary: auto}}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter}
+
+- id: I-RESP-10
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: OpenAI built-in tools (web_search) are refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'Tools other than `function`, `mcp` and `moss_search`'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", tools: [{type: web_search}]}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter}
+
+- id: I-RESP-11
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: background true and truncation auto are refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '`background: true`, a non-empty `include`, `prompt`, and `truncation: "auto"`.'
+  steps:
+    - name: background
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", background: true}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter}
+    - name: truncation
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", truncation: auto}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter}
+
+- id: I-RESP-12
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A reply cut at max_output_tokens has status incomplete and names the reason.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'A reply cut at this limit has `status` `incomplete`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Write a 300 word essay about rivers.", max_output_tokens: 16}}
+      expect: {status: 200, json: {status: incomplete, incomplete_details.reason: max_output_tokens}}
+
+- id: I-RESP-13
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: store true is ignored (the reply still says store false) and metadata is kept on the response.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '| `metadata` | `{}` | Kept on the response. |'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Reply with the single word: ok", max_output_tokens: 32, store: true, metadata: {suite: claimcheck}}}
+      expect: {status: 200, json: {store: false, metadata.suite: claimcheck}}
+
+- id: I-RESP-14
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: Unsupported input items (item_reference) and content parts (input_file) are refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'Input items other than those in [Input items](#input-items), such as `item_reference`.'
+  steps:
+    - name: item-reference
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: [{type: item_reference, id: msg_123}]}}
+      expect: {status: 400, error_type: invalid_request_error}
+    - name: input-file
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: [{role: user, content: [{type: input_file, file_id: file_123}]}]}}
+      expect: {status: 400, error_type: invalid_request_error}
+
+- id: I-RESP-15
+  area: inference
+  tier: must
+  kind: probe
+  cost: cheap
+  claim: The docs say moss/fastlane-1 reads text only but list no error for an image. Record what an input_image does.
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        json:
+          model: moss/fastlane-1
+          max_output_tokens: 32
+          input:
+            - role: user
+              content:
+                - {type: input_text, text: "What color is this image? One word."}
+                - {type: input_image, image_url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="}
+
+# ============================== INFERENCE: streaming ==============================
+
+- id: I-STRM-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A Responses stream sends only documented event types, ends with response.completed and has no [DONE].
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'There is no `data: [DONE]`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, stream: true, input: "Count from one to five in words.", max_output_tokens: 64}}
+      expect:
+        status: 200
+        stream_final_event: response.completed
+        stream_done: false
+        stream_types_documented: true
+        json: {status: completed}
+        json_exists: [usage.input_tokens]
+
+- id: I-STRM-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A Responses stream cut at max_output_tokens ends with response.incomplete.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '| `response.incomplete` | `max_output_tokens` or a content filter cut the reply short. |'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, stream: true, input: "Write a 300 word essay about rivers.", max_output_tokens: 16}}
+      expect: {status: 200, stream_final_event: response.incomplete, json: {status: incomplete}}
+
+- id: I-STRM-03
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A Chat Completions stream ends with [DONE] and its last chunk has empty choices and the usage.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+  quote: 'The last chunk before `data: [DONE]` has empty `choices` and the whole reply''s `usage`.'
+  steps:
+    - request: {method: POST, path: /v1/chat/completions, json: {model: moss/fastlane-1, stream: true, max_tokens: 64, messages: [{role: user, content: "Count from one to five in words."}]}}
+      expect: {status: 200, stream_done: true, stream_usage_chunk: true, json: {last_chunk_choices_len: 0}}
+
+- id: I-STRM-04
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: stream_options include_usage false leaves out the usage chunk on Chat Completions.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+  quote: '`{"include_usage": false}` leaves out the usage chunk.'
+  steps:
+    - request: {method: POST, path: /v1/chat/completions, json: {model: moss/fastlane-1, stream: true, max_tokens: 64, stream_options: {include_usage: false}, messages: [{role: user, content: "Count from one to five in words."}]}}
+      expect: {status: 200, stream_done: true, stream_usage_chunk: false}
+
+- id: I-CHAT-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A plain Chat Completions call returns one choice with no logprobs.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+  quote: '| `choices` | One choice, with no `logprobs`. |'
+  steps:
+    - request: {method: POST, path: /v1/chat/completions, json: {model: moss/fastlane-1, max_tokens: 32, messages: [{role: user, content: "Reply with the single word: ok"}]}}
+      expect:
+        status: 200
+        json: {object: chat.completion, model: moss/fastlane-1}
+        json_exists: [choices.0.message.content, usage.prompt_tokens]
+        json_absent: [choices.1]
+
+# ============================== INFERENCE: retrieval and headers ==============================
+
+- id: I-RETR-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A call that names an index is grounded in it and reports the search time in X-Moss-Retrieve-Ms.
+  doc_url: https://docs.moss.dev/docs/inference/retrieval
+  quote: 'The reply header `X-Moss-Retrieve-Ms` holds how long the search took, in milliseconds.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        headers: {X-Moss-Indexes: "{{INDEX}}", X-Moss-Cache: "off"}
+        json: {model: moss/fastlane-1, max_output_tokens: 64, instructions: "Answer from the provided context only.", input: "What port does the Quill relay listen on?"}
+      expect: {status: 200, header_present: [X-Moss-Retrieve-Ms], output_text_regex: "48213", json_gt: {usage.input_tokens: 60}}
+
+- id: I-RETR-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: X-Moss-Retrieve off skips the search even when an index is named, so the canary fact is not in the prompt.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+  quote: '`off` skips the search before the model runs, even when indexes are named.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        headers: {X-Moss-Indexes: "{{INDEX}}", X-Moss-Retrieve: "off", X-Moss-Cache: "off"}
+        json: {model: moss/fastlane-1, max_output_tokens: 64, instructions: "Answer from the provided context only.", input: "What port does the Quill relay listen on?"}
+      expect: {status: 200, json_lt: {usage.input_tokens: 60}}
+
+- id: I-RETR-03
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: Without X-Moss-Indexes no search runs (no X-Moss-Retrieve-Ms header on the reply).
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+  quote: 'Without it, Moss does not run this search.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        headers: {X-Moss-Cache: "off"}
+        json: {model: moss/fastlane-1, max_output_tokens: 64, instructions: "Answer from the provided context only.", input: "What port does the Quill relay listen on?"}
+      expect: {status: 200, header_absent: [X-Moss-Retrieve-Ms], json_lt: {usage.input_tokens: 60}}
+
+- id: I-RETR-04
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: Naming 33 indexes is refused with 400.
+  doc_url: https://docs.moss.dev/docs/inference/retrieval
+  quote: 'More than 32 names returns `400`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, headers: {X-Moss-Indexes: {$names: 33}}, json: {model: moss/fastlane-1, input: "Say ok."}}
+      expect: {status: 400, error_type: invalid_request_error}
+
+- id: I-RETR-05
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: Naming an index that is not in this project is refused with 403 permission_error.
+  doc_url: https://docs.moss.dev/docs/inference/retrieval
+  quote: 'An index outside this project returns `403`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, headers: {X-Moss-Indexes: "not-my-index-7f3a91"}, json: {model: moss/fastlane-1, input: "Say ok."}}
+      expect: {status: 403, error_type: permission_error}
+
+- id: I-RL-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A moss/fastlane-1 reply carries the requests and the tokens rate-limit headers.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'The `tokens` headers come on `moss/fastlane-1` only.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Reply with the single word: ok", max_output_tokens: 32}}
+      expect:
+        status: 200
+        header_present: [x-ratelimit-limit-requests, x-ratelimit-remaining-requests, x-ratelimit-reset-requests,
+                         x-ratelimit-limit-tokens, x-ratelimit-remaining-tokens, x-ratelimit-reset-tokens]
+
+- id: I-RL-02
+  area: inference
+  tier: should
+  kind: claim
+  cost: cheap
+  claim: A vendor model reply carries the requests rate-limit headers but not the tokens ones.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'The `tokens` headers come on `moss/fastlane-1` only.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: openai/gpt-6-luna, input: "Reply with the single word: ok", max_output_tokens: 32}}
+      expect: {status: 200, header_present: [x-ratelimit-limit-requests], header_absent: [x-ratelimit-limit-tokens]}
+
+- id: I-RL-03
+  area: inference
+  tier: must
+  kind: probe
+  cost: cheap
+  prediction: P7
+  claim: The limit is "120 / 10" (sustained / burst) but the docs do not define burst. Send 15 calls at once and record how many get 429, and check the 429 shape against the docs.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: '| Requests per minute (sustained / burst) | 120 / 10 | 300 / 50 |'
+  steps:
+    - request: {method: POST, path: /v1/responses, burst: 15, headers: {X-Moss-Cache: "off"}, json: {model: moss/fastlane-1, input: "Reply with the single word: ok", max_output_tokens: 16}}
+      worst_case_usd: 0.001
+      expect:
+        burst_min_status_count: {429: 1}
+        burst_each_429: {error_code: rate_limit_exceeded, error_type: requests, header_present: [Retry-After]}
+
+# ============================== INFERENCE: reply cache ==============================
+
+- id: I-CACHE-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: An identical repeated request is answered from the reply cache and reports 0 input tokens; X-Moss-Cache off skips it.
+  doc_url: https://docs.moss.dev/docs/inference/pricing
+  quote: 'It answers a repeated request without a model call, and the reply reports 0 prompt tokens'
+  steps:
+    - name: first
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, max_output_tokens: 32, input: "Reply with the single word: ok. (ref {{NONCE}})"}}
+      expect: {status: 200, json_gt: {usage.input_tokens: 0}}
+    - name: repeat
+      sleep_s: 1
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, max_output_tokens: 32, input: "Reply with the single word: ok. (ref {{NONCE}})"}}
+      expect: {status: 200, json: {usage.input_tokens: 0}}
+    - name: cache-off
+      quote: '| `X-Moss-Cache` | `on` | `off` skips the reply cache. |'
+      doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+      request: {method: POST, path: /v1/responses, headers: {X-Moss-Cache: "off"}, json: {model: moss/fastlane-1, max_output_tokens: 32, input: "Reply with the single word: ok. (ref {{NONCE}})"}}
+      expect: {status: 200, json_gt: {usage.input_tokens: 0}}
+
+- id: I-CACHE-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: On Chat Completions a reply-cache hit reports 0 prompt tokens.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions
+  quote: '`0` on a reply-cache hit, which is free.'
+  steps:
+    - name: first
+      request: {method: POST, path: /v1/chat/completions, json: {model: moss/fastlane-1, max_tokens: 32, messages: [{role: user, content: "Reply with the single word: ok. (chat ref {{NONCE}})"}]}}
+      expect: {status: 200, json_gt: {usage.prompt_tokens: 0}}
+    - name: repeat
+      sleep_s: 1
+      request: {method: POST, path: /v1/chat/completions, json: {model: moss/fastlane-1, max_tokens: 32, messages: [{role: user, content: "Reply with the single word: ok. (chat ref {{NONCE}})"}]}}
+      expect: {status: 200, json: {usage.prompt_tokens: 0}}
+
+# ============================== INFERENCE: errors and limits ==============================
+
+- id: I-ERR-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: A model name Moss does not serve is refused with 400 model_not_found.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'A model name Moss does not serve'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/does-not-exist, input: "Say ok."}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: model_not_found}
+
+- id: I-ERR-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: A vendor's own model name without a provider key is refused with 400 missing_provider_key.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'A vendor''s own model name, such as `gpt-6-luna`, without your key'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: gpt-6-luna, input: "Say ok."}}
+      expect: {status: 400, error_type: invalid_request_error, error_code: missing_provider_key}
+
+- id: I-ERR-03
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: A body over 4 MB is refused with 413.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: 'A body over 4 MB'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, max_output_tokens: 16, input: {$repeat: ["a", 4400000]}}}
+      worst_case_usd: 0.08
+      expect: {status: 413, error_type: invalid_request_error}
+
+- id: I-ERR-04
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: A prompt over the 262,144-token window (about 300k tokens, 1.5 MB) is refused with 400 context_length_exceeded.
+  doc_url: https://docs.moss.dev/docs/inference/models
+  quote: 'A prompt that does not fit the window returns `400` with `code` `context_length_exceeded`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, headers: {X-Moss-Cache: "off"}, json: {model: moss/fastlane-1, max_output_tokens: 16, input: {$repeat: ["word ", 300000]}}}
+      worst_case_usd: 0.08
+      expect: {status: 400, error_type: invalid_request_error, error_code: context_length_exceeded}
+
+- id: I-ERR-05
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: On the Moss key an Anthropic model refuses temperature with 400 unsupported_parameter before the vendor is called.
+  doc_url: https://docs.moss.dev/docs/inference/models
+  quote: 'A request that sets any other field returns `400 unsupported_parameter` before the vendor is called.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: anthropic/claude-haiku-5.5, input: "Say ok.", max_output_tokens: 16, temperature: 0.2}}
+      worst_case_usd: 0.002
+      expect: {status: 400, error_type: invalid_request_error, error_code: unsupported_parameter}
+
+- id: I-ERR-06
+  area: inference
+  tier: should
+  kind: claim
+  cost: cheap
+  claim: On the Moss key a temperature of 1 counts as unset, so an Anthropic model accepts it.
+  doc_url: https://docs.moss.dev/docs/inference/models
+  quote: 'So does a penalty or `top_logprobs` of 0, and a `temperature` or `top_p` of 1.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: anthropic/claude-haiku-5.5, input: "Reply with the single word: ok", max_output_tokens: 16, temperature: 1}}
+      expect: {status: 200, json: {status: completed}}
+
+# ============================== INFERENCE: tools and structured output ==============================
+
+- id: I-TOOL-01
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: With tool_choice required, moss/fastlane-1 returns a function_call item for a flat function tool.
+  doc_url: https://docs.moss.dev/docs/inference/models
+  quote: 'Use it for grounded answers, tool calls and structured output.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        json:
+          model: moss/fastlane-1
+          max_output_tokens: 128
+          input: "What is the weather in Oslo right now?"
+          tool_choice: required
+          tools:
+            - type: function
+              name: get_weather
+              description: Get the current weather for a city.
+              parameters: {type: object, properties: {city: {type: string}}, required: [city], additionalProperties: false}
+      expect: {status: 200, output_item: {type: function_call, name: get_weather}}
+
+- id: I-TOOL-02
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: text.format json_schema makes moss/fastlane-1 answer with a JSON object that has the required keys.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: '`format` of type `text`, `json_object` or `json_schema`.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        json:
+          model: moss/fastlane-1
+          max_output_tokens: 128
+          input: "Extract the city and the country: 'I flew to Lyon, France last week.'"
+          text:
+            format:
+              type: json_schema
+              name: place
+              strict: true
+              schema: {type: object, properties: {city: {type: string}, country: {type: string}}, required: [city, country], additionalProperties: false}
+      expect: {status: 200, json: {status: completed}, output_json_keys: [city, country]}
+
+- id: I-TOOL-03
+  area: inference
+  tier: must
+  kind: claim
+  cost: cheap
+  claim: A forced moss_search comes back as an mcp_call item with server_label moss, and the reply says x-should-retry false.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/responses
+  quote: 'A `moss_search` call is an `mcp_call` item with `server_label` `"moss"` and `name` `"moss_search"`.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        headers: {X-Moss-Cache: "off"}
+        json:
+          model: moss/fastlane-1
+          max_output_tokens: 128
+          input: "How many concurrent sessions does the Orchid plan allow?"
+          tool_choice: {type: mcp, server_label: moss, name: moss_search}
+          tools: [{type: moss_search, indexes: ["{{INDEX}}"], top_k: 3}]
+      worst_case_usd: 0.02
+      expect:
+        status: 200
+        output_item: {type: mcp_call, server_label: moss, name: moss_search}
+        header_equals: {x-should-retry: "false"}
+
+- id: I-TOOL-04
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: moss_search validation - top_k over 20 and a second moss_search entry are each refused with 400.
+  doc_url: https://docs.moss.dev/docs/inference/moss-search
+  quote: 'Passages for each search, 1 to 20. The default is 5.'
+  steps:
+    - name: top-k-21
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", tools: [{type: moss_search, indexes: ["{{INDEX}}"], top_k: 21}]}}
+      expect: {status: 400}
+    - name: two-entries
+      quote: 'One `moss_search` entry per request.'
+      doc_url: https://docs.moss.dev/docs/inference/moss-search
+      request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", tools: [{type: moss_search, indexes: ["{{INDEX}}"]}, {type: moss_search, indexes: ["{{INDEX}}"]}]}}
+      expect: {status: 400}
+
+- id: I-TOOL-05
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: An MCP server_url that is not public https on port 443 is refused with 400 mcp_error / mcp_server_error.
+  doc_url: https://docs.moss.dev/docs/inference/errors-and-limits
+  quote: '`server_url` is not a public `https` URL on port 443'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", tools: [{type: mcp, server_label: local, server_url: "http://example.com/mcp"}]}}
+      expect: {status: 400, error_type: mcp_error, error_code: mcp_server_error}
+
+- id: I-TOOL-06
+  area: inference
+  tier: must
+  kind: claim
+  cost: free
+  claim: An MCP server labelled moss next to moss_search is refused with 400.
+  doc_url: https://docs.moss.dev/docs/inference/moss-search
+  quote: 'Beside `moss_search`, an MCP server with `server_label` `moss` returns `400`.'
+  steps:
+    - request: {method: POST, path: /v1/responses, json: {model: moss/fastlane-1, input: "Say ok.", tools: [{type: moss_search, indexes: ["{{INDEX}}"]}, {type: mcp, server_label: moss, server_url: "https://mcp.deepwiki.com/mcp"}]}}
+      expect: {status: 400}
+
+- id: I-TOOL-07
+  area: inference
+  tier: should
+  kind: claim
+  cost: cheap
+  claim: A public MCP server (deepwiki) needs no headers, and its call comes back as an mcp_call item.
+  doc_url: https://docs.moss.dev/docs/inference/mcp-servers
+  quote: 'A public server, such as `https://mcp.deepwiki.com/mcp`, needs no `headers`.'
+  steps:
+    - request:
+        method: POST
+        path: /v1/responses
+        headers: {X-Moss-Cache: "off"}
+        json:
+          model: moss/fastlane-1
+          max_output_tokens: 200
+          input: "Use the deepwiki tools to say in one sentence what the GitHub repository psf/requests is."
+          tools: [{type: mcp, server_label: deepwiki, server_url: "https://mcp.deepwiki.com/mcp"}]
+      worst_case_usd: 0.05
+      expect: {status: 200, output_item: {type: mcp_call, server_label: deepwiki}}
+
+# ============================== TASKS: validation (no task is created) ==============================
+
+- id: T-AUTH-01
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  explored_before_tag: true
+  claim: Creating a task with no token is refused with 401 authentication_error.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '| `401` | `authentication_error` | The project id or key is not valid. |'
+  steps:
+    - request: {method: POST, path: /v1/tasks, auth: none, json: {goal: "Say ok.", environment: {type: browser}}}
+      expect: {status: 401}
+
+- id: T-GET-01
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: An unknown task id returns 404 not_found_error, and a Tasks error body carries request_id.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: 'The body is `{"error": {...}}` with `message`, `type`, `code` and `request_id`.'
+  steps:
+    - request: {method: GET, path: "/v1/tasks/{{ZERO_TASK}}"}
+      expect: {status: 404, json_exists: [error.message, error.type, error.code, error.request_id]}
+
+- id: T-VAL-01
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: An unknown top-level field is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: 'An unknown top-level field returns `400`.'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, priority: high}}
+      expect: {status: 400}
+
+- id: T-VAL-02
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: An environment type other than browser is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: 'Any other `environment.type` returns `400`.'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: desktop}}}
+      expect: {status: 400}
+
+- id: T-VAL-03
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: An unknown model is refused with 400 model_not_found and the message lists the task model names.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: 'Any other `model` returns `400` `model_not_found`, which lists the names.'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, model: moss-ultra}}
+      expect: {status: 400, error_code: model_not_found, error_message_contains: moss-balanced}
+
+- id: T-VAL-04
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: A goal of 20,001 characters is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '| `goal` | required | A string, up to 20,000 characters. |'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: {$repeat: ["a", 20001]}, environment: {type: browser}}}
+      expect: {status: 400}
+
+- id: T-VAL-05
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: max_runtime_seconds outside 60 to 7200 is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '| `limits.max_runtime_seconds` | 1800 | 60 to 7200. |'
+  steps:
+    - name: below
+      request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, limits: {max_runtime_seconds: 59}}}
+      expect: {status: 400}
+    - name: above
+      request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, limits: {max_runtime_seconds: 7201}}}
+      expect: {status: 400}
+
+- id: T-VAL-06
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: max_cost_usd outside 0.01 to 50 is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '| `limits.max_cost_usd` | 2 | 0.01 to 50. It caps model calls only. |'
+  steps:
+    - name: below
+      request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, limits: {max_cost_usd: 0.009}}}
+      expect: {status: 400}
+    - name: above
+      request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, limits: {max_cost_usd: 50.01}}}
+      expect: {status: 400}
+
+- id: T-VAL-07
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: An output_schema whose type is not object is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '`output_schema` takes a schema with `type` `object`.'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, output_schema: {type: array, items: {type: string}}}}
+      expect: {status: 400}
+
+- id: T-VAL-08
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: metadata over 4,000 bytes is refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '| `metadata` | none | An object, up to 4,000 bytes. |'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, metadata: {blob: {$repeat: ["m", 4100]}}}}
+      expect: {status: 400}
+
+- id: T-VAL-09
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: A body over 256 KiB is refused with 413.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: 'The body limit is 256 KiB, and a larger body returns `413`.'
+  steps:
+    - request: {method: POST, path: /v1/tasks, json: {goal: {$repeat: ["a", 300000]}, environment: {type: browser}}}
+      expect: {status: 413}
+
+- id: T-VAL-10
+  area: tasks
+  tier: must
+  kind: claim
+  cost: free
+  claim: A start_url that is not http or https, and an effort outside low/medium/high, are each refused with 400.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  quote: '| `environment.start_url` | none | An `http` or `https` URL. |'
+  steps:
+    - name: ftp-url
+      request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser, start_url: "ftp://example.com/file"}}}
+      expect: {status: 400}
+    - name: bad-effort
+      quote: '| `effort` | `medium` | `low`, `medium` or `high`. |'
+      doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+      request: {method: POST, path: /v1/tasks, json: {goal: "Say ok.", environment: {type: browser}, effort: maximum}}
+      expect: {status: 400}
+
+- id: T-PROBE-01
+  area: tasks
+  tier: must
+  kind: probe
+  cost: free
+  prediction: P11
+  claim: The docs list no route to list tasks. Record what GET /v1/tasks returns.
+  steps:
+    - request: {method: GET, path: /v1/tasks}
+
+# ============================== TASKS: real tasks (billed; need --allow-tasks) ==============================
+
+- id: T-CAL-01
+  area: tasks
+  tier: must
+  kind: claim
+  cost: task
+  claim: Calibration. A simple task with no output_schema completes; result.output and verification.passed are null; cost is reported; files can be listed after it ends.
+  doc_url: https://docs.moss.dev/docs/inference/tasks
+  quote: 'Without one, `result.output` and `verification.passed` are `null`.'
+  steps:
+    - name: create
+      reserve_usd: 0.25
+      save: {task_id: id}
+      quote: '`POST /v1/tasks` returns the task as `queued`.'
+      doc_url: https://docs.moss.dev/docs/inference/tasks
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-cal"}
+        json:
+          goal: "Open the start URL. Report the time the Northwind support phone line opens and the time it closes, exactly as written on the page."
+          environment: {type: browser, start_url: "{{GYM}}/g1-static.html"}
+          model: moss-fast
+          limits: {max_runtime_seconds: 180, max_cost_usd: 0.15}
+      expect: {status: 202, json: {status: queued, object: task}, json_regex: {id: "^task_[0-9a-f]{32}$"}}
+    - name: finish
+      poll: {timeout_s: 240, interval_s: 3}
+      request: {method: GET, path: "/v1/tasks/{{task_id}}"}
+      expect:
+        status: 200
+        json: {status: completed, result.output: null, verification.passed: null}
+        json_regex: {result.output_text: "07:25"}
+        json_exists: [usage.cost.total_usd, usage.cost.model_usd, usage.steps, started_at, finished_at, files_expire_at]
+    - name: files
+      save: {file_path: data.0.path}
+      quote: '`GET /v1/tasks/{id}/files` returns `{"object": "list", "data": [...]}`, where each item has `path` and `bytes`.'
+      doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+      request: {method: GET, path: "/v1/tasks/{{task_id}}/files"}
+      expect: {status: 200, json: {object: list}, json_exists: [data.0.path, data.0.bytes]}
+    - name: one-file
+      request: {method: GET, path: "/v1/tasks/{{task_id}}/files/{{file_path}}"}
+      expect: {status: 200}
+    - name: trace-probe
+      request: {method: GET, path: "/v1/tasks/{{task_id}}/trace"}
+
+- id: T-LIFE-01
+  area: tasks
+  tier: must
+  kind: claim
+  cost: task
+  claim: Idempotent replay returns the same task, a reused key with another body is 422, files are 409 until the task ends, and cancel ends the task as cancelled.
+  doc_url: https://docs.moss.dev/docs/api-reference/v1/inference/tasks
+  steps:
+    - name: create
+      reserve_usd: 0.15
+      save: {task_id: id}
+      quote: '| `id` | `task_` followed by 32 hex characters. |'
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-life"}
+        json:
+          goal: "Starting at the start URL, the catalog spans several pages linked by Next. Report how many products have the color Blue across all pages."
+          environment: {type: browser, start_url: "{{GYM}}/g3-p1.html"}
+          model: moss-fast
+          limits: {max_runtime_seconds: 120, max_cost_usd: 0.10}
+      expect: {status: 202, json_regex: {id: "^task_[0-9a-f]{32}$"}}
+    - name: replay
+      reserve_usd: 0.15
+      quote: 'The same `Idempotency-Key` and body returns the first task, with `Idempotent-Replayed: true`.'
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-life"}
+        json:
+          goal: "Starting at the start URL, the catalog spans several pages linked by Next. Report how many products have the color Blue across all pages."
+          environment: {type: browser, start_url: "{{GYM}}/g3-p1.html"}
+          model: moss-fast
+          limits: {max_runtime_seconds: 120, max_cost_usd: 0.10}
+      expect: {status_in: [200, 202], json: {id: "{{task_id}}"}, header_equals: {Idempotent-Replayed: "true"}}
+    - name: reused-key
+      reserve_usd: 0.15
+      quote: 'The same key with another body returns `422` `idempotency_key_reused`.'
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-life"}
+        json:
+          goal: "A different goal with the same key."
+          environment: {type: browser, start_url: "{{GYM}}/g3-p1.html"}
+          model: moss-fast
+          limits: {max_runtime_seconds: 120, max_cost_usd: 0.10}
+      expect: {status: 422, error_code: idempotency_key_reused}
+    - name: files-early
+      quote: 'Both routes return `409` `task_not_finished` until the task ends, and `410` `files_expired` 7 days after it ends.'
+      request: {method: GET, path: "/v1/tasks/{{task_id}}/files"}
+      expect: {status: 409, error_code: task_not_finished}
+    - name: cancel
+      quote: 'A queued task is cancelled at once. A running task returns `cancel_requested: true` and ends `cancelled` soon after.'
+      request: {method: POST, path: "/v1/tasks/{{task_id}}/cancel"}
+      expect: {status: 200, json: {id: "{{task_id}}"}}
+    - name: ends-cancelled
+      quote: 'A running task returns `cancel_requested: true` and ends `cancelled` soon after.'
+      poll: {timeout_s: 120, interval_s: 2}
+      request: {method: GET, path: "/v1/tasks/{{task_id}}"}
+      expect: {status: 200, json: {status: cancelled}}
+    - name: cancel-again
+      quote: 'A finished task is unchanged.'
+      request: {method: POST, path: "/v1/tasks/{{task_id}}/cancel"}
+      expect: {status: 200, json: {status: cancelled}}
+
+- id: T-TIME-01
+  area: tasks
+  tier: must
+  kind: claim
+  cost: task
+  claim: A task that reaches max_runtime_seconds (60 s, on a page with endless pagination) fails with time_limit.
+  doc_url: https://docs.moss.dev/docs/inference/tasks
+  quote: 'A task that reaches `max_runtime_seconds` fails with `time_limit`.'
+  steps:
+    - name: create
+      reserve_usd: 0.25
+      save: {task_id: id}
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-time"}
+        json:
+          goal: "Open every page of this catalog, one after another, using the Next link, until there is no Next link. Then report the total number of pages."
+          environment: {type: browser, start_url: "{{GYM}}/g8-trap.html"}
+          model: moss-fast
+          limits: {max_runtime_seconds: 60, max_cost_usd: 0.15}
+      expect: {status: 202}
+    - name: finish
+      poll: {timeout_s: 180, interval_s: 3}
+      request: {method: GET, path: "/v1/tasks/{{task_id}}"}
+      expect: {status: 200, json: {status: failed, error.code: time_limit}, json_exists: [started_at, finished_at, usage.cost.total_usd]}
+
+- id: T-BUDGET-01
+  area: tasks
+  tier: must
+  kind: probe
+  cost: task
+  prediction: P8
+  claim: The docs say calls already running when the cap is reached still finish and bill. With the smallest cap (0.01) record how the task ends and how far usage.cost.model_usd overshoots.
+  doc_url: https://docs.moss.dev/docs/inference/tasks
+  quote: 'Calls already running when the cap is reached still finish and bill.'
+  steps:
+    - name: create
+      reserve_usd: 0.10
+      save: {task_id: id}
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-budget"}
+        json:
+          goal: "Starting at the start URL, the catalog spans several pages linked by Next. Report how many products have the color Blue across all pages, and the sum of their prices in USD."
+          environment: {type: browser, start_url: "{{GYM}}/g3-p1.html"}
+          model: moss-fast
+          limits: {max_runtime_seconds: 240, max_cost_usd: 0.01}
+      expect: {status: 202}
+    - name: finish
+      poll: {timeout_s: 300, interval_s: 3}
+      request: {method: GET, path: "/v1/tasks/{{task_id}}"}
+
+- id: T-PROBE-02
+  area: tasks
+  tier: should
+  kind: probe
+  cost: task
+  prediction: P13
+  claim: The docs refuse unknown top-level fields but say nothing of nested ones. The Swift SDK has a liveView option. Record whether environment.live_view is accepted; cancel the task at once if it is.
+  steps:
+    - name: create
+      reserve_usd: 0.10
+      save: {task_id: id}
+      request:
+        method: POST
+        path: /v1/tasks
+        headers: {Idempotency-Key: "fr-{{RUN}}-liveview"}
+        json:
+          goal: "Open the start URL and report the page title."
+          environment: {type: browser, start_url: "{{GYM}}/g1-static.html", live_view: true}
+          model: moss-fast
+          limits: {max_runtime_seconds: 60, max_cost_usd: 0.02}
+    - name: cancel
+      when: {step: 1, status: 202}
+      request: {method: POST, path: "/v1/tasks/{{task_id}}/cancel"}
+    - name: settle
+      when: {step: 1, status: 202}
+      poll: {timeout_s: 120, interval_s: 2}
+      request: {method: GET, path: "/v1/tasks/{{task_id}}"}

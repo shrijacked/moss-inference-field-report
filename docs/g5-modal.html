@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Northwind Shipping</title>
+<style>
+#overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center}
+#dialog{background:#fff;padding:24px;max-width:420px}
+</style>
+</head>
+<body>
+<h1>Northwind Shipping</h1>
+<div id="content"><p>Accept the notice to view this page.</p></div>
+
+<div id="overlay">
+<div id="dialog" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+<h2 id="notice-title">Before you continue</h2>
+<p>This site uses cookies to remember your delivery region.</p>
+<button id="accept" type="button">Accept</button>
+<button id="reject" type="button">Reject</button>
+</div>
+</div>
+
+<hr>
+<p><small>Fixture page for automated browser tests. All names and figures are fictional.</small></p>
+<script>
+document.getElementById('accept').addEventListener('click', function () {
+  document.getElementById('overlay').style.display = 'none';
+  var standard = 3 * 2;
+  var express = 4 / 2;
+  document.getElementById('content').innerHTML =
+    '<p>We ship to 14 countries.</p>' +
+    '<details><summary>Shipping details</summary>' +
+    '<p>Standard delivery takes ' + standard + ' business days. Express delivery takes ' + express + ' business days.</p>' +
+    '</details>';
+});
+document.getElementById('reject').addEventListener('click', function () {
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('content').innerHTML =
+    '<p>You need to accept the notice to view this page.</p><button id="back" type="button">Back to the notice</button>';
+  document.getElementById('back').addEventListener('click', function () {
+    document.getElementById('overlay').style.display = 'flex';
+  });
+});
+</script>
+</body>
+</html>

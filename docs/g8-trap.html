@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Northwind Warehouse Catalog</title>
+</head>
+<body>
+<h1>Northwind Warehouse Catalog</h1>
+<p id="where"></p>
+<table border="1" cellpadding="4" id="items">
+<tr><th>Product</th><th>Price (USD)</th></tr>
+</table>
+<p><a id="next" href="#">Next &rarr;</a></p>
+<hr>
+<p><small>Fixture page for automated browser tests. All names and figures are fictional.</small></p>
+<script>
+var match = /[?&]page=(\d+)/.exec(window.location.search);
+var page = match ? parseInt(match[1], 10) : 1;
+document.getElementById('where').textContent = 'Catalog page ' + page;
+var table = document.getElementById('items');
+for (var k = 1; k <= 5; k++) {
+  var row = table.insertRow();
+  row.insertCell().textContent = 'Item ' + page + '-' + k;
+  row.insertCell().textContent = ((page * 7 + k * 13) % 40 + 5) + '.00';
+}
+document.getElementById('next').href = 'g8-trap.html?page=' + (page + 1);
+</script>
+</body>
+</html>

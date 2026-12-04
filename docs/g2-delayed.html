@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Northwind Inventory</title>
+</head>
+<body>
+<h1>Northwind Inventory: Ceramic Mug</h1>
+<p>Units in stock: <strong id="stock">&mdash;</strong> <span id="status">(loading inventory&hellip;)</span></p>
+<p>Last known count (stale, from yesterday): 250</p>
+<hr>
+<p><small>Fixture page for automated browser tests. All names and figures are fictional.</small></p>
+<script>
+setTimeout(function () {
+  document.getElementById('stock').textContent = String(106 * 3);
+  document.getElementById('status').textContent = '(updated just now)';
+}, 4000);
+</script>
+</body>
+</html>

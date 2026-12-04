@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Northwind Order Form</title>
+<style>.step{display:none}.step.on{display:block}.error{color:#b00020}</style>
+</head>
+<body>
+<h1>Northwind Order Form</h1>
+
+<div id="step1" class="step on">
+<h2>Step 1 of 3: Your reference code</h2>
+<p>Your reference code is <strong>K7-MAPLE</strong>. You will need it in the next step.</p>
+<button id="start" type="button">Start</button>
+</div>
+
+<div id="step2" class="step">
+<h2>Step 2 of 3: Order details</h2>
+<p><label>Plan
+<select id="plan">
+<option value="">Choose a plan</option>
+<option value="Basic">Basic</option>
+<option value="Team">Team</option>
+<option value="Scale">Scale</option>
+</select></label></p>
+<p><label>Seats <input id="seats" type="number" min="1" max="500"></label></p>
+<p><label>Reference code <input id="code" type="text" autocomplete="off"></label></p>
+<p id="error2" class="error" role="alert"></p>
+<button id="continue" type="button">Continue</button>
+</div>
+
+<div id="step3" class="step">
+<h2>Step 3 of 3: Review</h2>
+<p id="summary"></p>
+<p><label><input id="confirm" type="checkbox"> I confirm this order</label></p>
+<p id="error3" class="error" role="alert"></p>
+<button id="submit" type="button">Submit order</button>
+</div>
+
+<div id="done" class="step">
+<h2>Order confirmed</h2>
+<p>Confirmation ID: <strong id="confirmation"></strong></p>
+</div>
+
+<hr>
+<p><small>Fixture page for automated browser tests. All names and figures are fictional.</small></p>
+<script>
+function show(id) {
+  var steps = document.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) { steps[i].classList.remove('on'); }
+  document.getElementById(id).classList.add('on');
+}
+var order = {};
+document.getElementById('start').addEventListener('click', function () { show('step2'); });
+document.getElementById('continue').addEventListener('click', function () {
+  var plan = document.getElementById('plan').value;
+  var seats = parseInt(document.getElementById('seats').value, 10);
+  var code = document.getElementById('code').value.trim().toUpperCase();
+  var error = document.getElementById('error2');
+  if (!plan) { error.textContent = 'Choose a plan.'; return; }
+  if (!(seats >= 1 && seats <= 500)) { error.textContent = 'Enter a number of seats between 1 and 500.'; return; }
+  if (code !== 'K7-MAPLE') { error.textContent = 'Reference code does not match.'; return; }
+  error.textContent = '';
+  order = { plan: plan, seats: seats, code: code };
+  document.getElementById('summary').textContent = 'Plan: ' + plan + '. Seats: ' + seats + '. Reference code: ' + code + '.';
+  show('step3');
+});
+document.getElementById('submit').addEventListener('click', function () {
+  if (!document.getElementById('confirm').checked) {
+    document.getElementById('error3').textContent = 'Tick the box to confirm the order.';
+    return;
+  }
+  var number = order.seats * 137 + order.plan.length * 11;
+  document.getElementById('confirmation').textContent = 'NW-' + number + '-' + order.code.slice(-5);
+  show('done');
+});
+</script>
+</body>
+</html>

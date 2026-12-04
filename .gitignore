@@ -1,0 +1,21 @@
+# Secrets. Never commit.
+.env
+.env.*
+!.env.example
+
+# Local working material that must not be published.
+.research/
+plan/
+PLAN.md
+notes-private/
+
+# Tooling
+.venv/
+venv-mossfr/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Local executor handoff (not part of the public work sample)
+EXECUTOR.md
