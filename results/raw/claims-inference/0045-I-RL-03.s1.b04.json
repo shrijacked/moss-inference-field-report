@@ -1,0 +1,59 @@
+{
+ "label": "I-RL-03.s1.b04",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:45.706+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Reply with the single word: ok\", \"max_output_tokens\": 16}",
+  "body_bytes": 96,
+  "body_sha256": "a4ced8300c9e300c1399ffdd036b1539c0e92d79e9bb12273b669fa4e930372c"
+ },
+ "response": {
+  "status": 429,
+  "headers": {
+   "content-length": "241",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:44 GMT",
+   "retry-after": "1",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "e5563a45972344b8a845a2deecc5b7a8",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "0",
+   "x-ratelimit-remaining-tokens": "2400000",
+   "x-ratelimit-reset-requests": "2s",
+   "x-ratelimit-reset-tokens": "0s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Rate limit reached for project <PROJECT_ID>: too many requests per minute. Please try again in 1s.",
+    "type": "requests",
+    "code": "rate_limit_exceeded",
+    "request_id": "e5563a45972344b8a845a2deecc5b7a8"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1277.64,
+  "t_total_ms": 1278.23,
+  "new_connection": true,
+  "tcp_connect_ms": 17.77,
+  "tls_ms": 20.57,
+  "t_request_sent_ms": 38.78
+ },
+ "est_cost_usd": null,
+ "error": null
+}

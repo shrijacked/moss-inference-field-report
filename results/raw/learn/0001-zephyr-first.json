@@ -1,0 +1,148 @@
+{
+ "label": "zephyr-first",
+ "phase": "learn",
+ "ts": "2026-12-04T10:18:56.008+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"stream\": true, \"max_output_tokens\": 48, \"instructions\": \"Answer only from the provided context, in one short sentence. If the context does not contain the answer, reply with exactly: MISS\", \"input\": \"When was Zephyr-9 firmware 4.2.1 released?\"}",
+  "body_bytes": 274,
+  "body_sha256": "8d808f45ca29678bdf716f75e09275fa01387e42109a40176ac4c89f83c796ed"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 10:18:55 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "79",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "2c799f9d37fb49f7a4ed93c4370e34eb",
+   "x-moss-retrieve-ms": "11.9",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399537",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_2c799f9d37fb49f7a4ed93c4370e34eb",
+   "object": "response",
+   "created_at": 1796379535,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer only from the provided context, in one short sentence. If the context does not contain the answer, reply with exactly: MISS",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_2c799f9d37fb49f7a4ed93c4370e34eb_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "MISS",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 612,
+    "input_tokens": 610,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 2,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "MISS",
+ "events": [
+  {
+   "t_ms": 1382.49,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 1382.82,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 1382.85,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 1382.86,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 1382.87,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1383.02,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 1383.03,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 1383.04,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 1383.05,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 1382.01,
+  "t_first_event_ms": 1382.49,
+  "t_first_delta_ms": 1382.87,
+  "t_total_ms": 1383.68,
+  "new_connection": true,
+  "tcp_connect_ms": 13.28,
+  "tls_ms": 16.39,
+  "t_request_sent_ms": 30.07
+ },
+ "est_cost_usd": 0.000656,
+ "error": null
+}

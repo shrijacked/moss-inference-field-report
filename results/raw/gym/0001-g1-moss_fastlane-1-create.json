@@ -1,0 +1,51 @@
+{
+ "label": "g1-moss/fastlane-1-create",
+ "phase": "gym",
+ "ts": "2026-12-04T10:17:37.986+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-d3208b01c7-g1-moss/fastlane-1"
+  },
+  "body": "{\"goal\": \"Open the start URL. Report the time the Northwind support phone line opens and the time it closes, as 24-hour HH:MM, exactly as written on the page.\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g1-static.html\"}, \"model\": \"moss/fastlane-1\", \"effort\": \"medium\", \"output_schema\": {\"type\": \"object\", \"properties\": {\"opens\": {\"type\": \"string\"}, \"closes\": {\"type\": \"string\"}}, \"required\": [\"opens\", \"closes\"], \"additionalProperties\": false}, \"limits\": {\"max_runtime_seconds\": 180, \"max_cost_usd\": 0.2}}",
+  "body_bytes": 569,
+  "body_sha256": "717dc16cad54d911bb5d25a9da05be63cba8a5c45c0c3b3fe3fa7d1a2f7e7fcd"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "712",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:17:36 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "2d0d563a87a94e30b7a08edceac97d39",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "model must be a Moss tier or a Moss catalog model that tasks serve: moss-advanced, moss-balanced, moss-balanced-handoff, moss-fast, moss-fast-beta, anthropic/claude-fable-5.1, anthropic/claude-haiku-5.5, anthropic/claude-opus-5.5, anthropic/claude-sonnet-5.5, deepseek/deepseek-v4.1-flash, deepseek/deepseek-v4.1-flash-1017, google/gemini-3.5-flash-lite, google/gemini-3.8-flash, google/gemini-4-argon, minimax/minimax-m3.1-flash, moonshotai/kimi-k3, openai/gpt-6-astra, openai/gpt-6-luna, openai/gpt-6.1-sol, openai/gpt-6.1-terra, qwen/qwen3.8-flash, z-ai/glm-5.3, z-ai/glm-5.3-flash",
+    "type": "invalid_request_error",
+    "code": "model_not_found",
+    "request_id": "2d0d563a87a94e30b7a08edceac97d39"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 534.02,
+  "t_total_ms": 534.41,
+  "new_connection": true,
+  "tcp_connect_ms": 98.18,
+  "tls_ms": 44.6,
+  "t_request_sent_ms": 143.45
+ },
+ "est_cost_usd": null,
+ "error": null
+}

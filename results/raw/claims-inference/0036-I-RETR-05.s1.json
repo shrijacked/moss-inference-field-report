@@ -1,0 +1,53 @@
+{
+ "label": "I-RETR-05.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:44.092+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "not-my-index-7f3a91"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\"}",
+  "body_bytes": 48,
+  "body_sha256": "ba5dfc5899cd5efe41c5df7651062841fc3d4a2b4319bacc1cc7340391068d82"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "204",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:42 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "234",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "2e47e670b0a94326b5a18f353bcaeb4a",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "X-Moss-Indexes names an index not found in this project: not-my-index-7f3a91",
+    "type": "invalid_request_error",
+    "code": "index_not_found",
+    "request_id": "2e47e670b0a94326b5a18f353bcaeb4a"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 558.03,
+  "t_total_ms": 558.29,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.57
+ },
+ "est_cost_usd": null,
+ "error": null
+}

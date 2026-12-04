@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-09.reasoning-summary",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:36.379+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"reasoning\": {\"summary\": \"auto\"}}",
+  "body_bytes": 82,
+  "body_sha256": "41001c7df93e09b8a48e03b6f7a993fb4323c56b793379ca1775997dfe99df44"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "168",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:35 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "2",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "44af049cde4e416792172d8f537d12d2",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "reasoning.summary is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "44af049cde4e416792172d8f537d12d2"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 306.45,
+  "t_total_ms": 306.59,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.36
+ },
+ "est_cost_usd": null,
+ "error": null
+}

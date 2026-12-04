@@ -1,0 +1,174 @@
+{
+ "label": "L2-32",
+ "phase": "latency",
+ "ts": "2026-12-04T09:24:39.312+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"Which HTTP status does Moss Inference return for a request body over 4 MB?\", \"stream\": true}",
+  "body_bytes": 237,
+  "body_sha256": "5ba005fae2401a592d7093a934fc8ff97de8b4e4bad3ce9ccdba9ea5ff746cc9"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:24:38 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "0a0ec8d74fcf40a1a841502e9570b589",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399869",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_0a0ec8d74fcf40a1a841502e9570b589",
+   "object": "response",
+   "created_at": 1796376279,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_0a0ec8d74fcf40a1a841502e9570b589_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Moss Inference returns HTTP status 413 for a request body over 4 MB.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 160,
+    "input_tokens": 139,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 21,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "Moss Inference returns HTTP status 413 for a request body over 4 MB.",
+ "events": [
+  {
+   "t_ms": 370.53,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 370.57,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 370.7,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 370.72,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 370.73,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 380.81,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 393.91,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 408.09,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 422.64,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 438.31,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 452.36,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 467.18,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 467.41,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 467.43,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 467.45,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 467.46,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 370.33,
+  "t_first_event_ms": 370.53,
+  "t_first_delta_ms": 370.73,
+  "t_total_ms": 472.83,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.71
+ },
+ "est_cost_usd": 0.0005715,
+ "error": null
+}

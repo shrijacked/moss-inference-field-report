@@ -1,0 +1,51 @@
+{
+ "label": "I-TOOL-05.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:19:29.212+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"tools\": [{\"type\": \"mcp\", \"server_label\": \"local\", \"server_url\": \"http://example.com/mcp\"}]}",
+  "body_bytes": 141,
+  "body_sha256": "3bf3d884d64796d2191382113df2213a34665b3330794a8a1a4957ec7ed6f4bc"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "142",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:19:28 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gad0514",
+   "x-moss-request-id": "869761197e5a4b588ae395a169aab189",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "server_url must use https",
+    "type": "mcp_error",
+    "code": "mcp_server_error",
+    "request_id": "869761197e5a4b588ae395a169aab189"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 371.84,
+  "t_total_ms": 372.16,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.46
+ },
+ "est_cost_usd": null,
+ "error": null
+}

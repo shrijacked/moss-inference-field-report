@@ -1,0 +1,33 @@
+{
+ "label": "I-TOOL-05.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:50.734+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"tools\": [{\"type\": \"mcp\", \"server_label\": \"local\", \"server_url\": \"http://example.com/mcp\"}]}",
+  "body_bytes": 141,
+  "body_sha256": "3bf3d884d64796d2191382113df2213a34665b3330794a8a1a4957ec7ed6f4bc"
+ },
+ "response": {
+  "status": 0,
+  "headers": {},
+  "body": ""
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_total_ms": 0.82,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.6
+ },
+ "est_cost_usd": null,
+ "error": "ReadError: [Errno 32] Broken pipe"
+}

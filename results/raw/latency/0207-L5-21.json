@@ -1,0 +1,109 @@
+{
+ "label": "L5-21",
+ "phase": "latency",
+ "ts": "2026-12-04T10:08:05.363+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"For how many hours is a Tasks Idempotency-Key valid?\"}",
+  "body_bytes": 199,
+  "body_sha256": "867d37e06fb8445fed828a8d45d255b3fb25b75bc22b3e846e5adc0e2a024dea"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "931",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:08:04 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "156",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "2330bb245d28468b8c30120a4b608080",
+   "x-moss-retrieve-ms": "10.8",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399509",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_2330bb245d28468b8c30120a4b608080",
+   "object": "response",
+   "created_at": 1796378885,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_2330bb245d28468b8c30120a4b608080_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "I do not know how long a Tasks Idempotency-Key is valid.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 872,
+    "input_tokens": 855,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 17,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "I do not know how long a Tasks Idempotency-Key is valid.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 458.91,
+  "t_total_ms": 459.25,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.8
+ },
+ "est_cost_usd": 0.00056046,
+ "error": null
+}

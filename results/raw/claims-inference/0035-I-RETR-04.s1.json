@@ -1,0 +1,53 @@
+{
+ "label": "I-RETR-04.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:43.530+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fr-fake-0,fr-fake-1,fr-fake-2,fr-fake-3,fr-fake-4,fr-fake-5,fr-fake-6,fr-fake-7,fr-fake-8,fr-fake-9,fr-fake-10,fr-fake-11,fr-fake-12,fr-fake-13,fr-fake-14,fr-fake-15,fr-fake-16,fr-fake-17,fr-fake-18,fr-fake-19,fr-fake-20,fr-fake-21,fr-fake-22,fr-fake-23,fr-fake-24,fr-fake-25,fr-fake-26,fr-fake-27,fr-fake-28,fr-fake-29,fr-fake-30,fr-fake-31,fr-fake-32"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\"}",
+  "body_bytes": 48,
+  "body_sha256": "ba5dfc5899cd5efe41c5df7651062841fc3d4a2b4319bacc1cc7340391068d82"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "568",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:42 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "165",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "5473d10485e54db8bf275f6fdada85cc",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "X-Moss-Indexes names indexes not found in this project: fr-fake-0, fr-fake-1, fr-fake-2, fr-fake-3, fr-fake-4, fr-fake-5, fr-fake-6, fr-fake-7, fr-fake-8, fr-fake-9, fr-fake-10, fr-fake-11, fr-fake-12, fr-fake-13, fr-fake-14, fr-fake-15, fr-fake-16, fr-fake-17, fr-fake-18, fr-fake-19, fr-fake-20, fr-fake-21, fr-fake-22, fr-fake-23, fr-fake-24, fr-fake-25, fr-fake-26, fr-fake-27, fr-fake-28, fr-fake-29, fr-fake-30, fr-fake-31, fr-fake-32",
+    "type": "invalid_request_error",
+    "code": "index_not_found",
+    "request_id": "5473d10485e54db8bf275f6fdada85cc"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 472.92,
+  "t_total_ms": 473.2,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.31
+ },
+ "est_cost_usd": null,
+ "error": null
+}

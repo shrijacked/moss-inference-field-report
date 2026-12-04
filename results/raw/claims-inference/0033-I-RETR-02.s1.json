@@ -1,0 +1,110 @@
+{
+ "label": "I-RETR-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:42.588+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-retrieve": "off",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 64, \"instructions\": \"Answer from the provided context only.\", \"input\": \"What port does the Quill relay listen on?\"}",
+  "body_bytes": 165,
+  "body_sha256": "5448d7bebf0015e309c4895d53ca4d1825f9c2c48b3686310de66449b428e68f"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "926",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:41 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "140",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "edcf1628185e4c1caea80b8dbb08dc78",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399882",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_edcf1628185e4c1caea80b8dbb08dc78",
+   "object": "response",
+   "created_at": 1796375862,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer from the provided context only.",
+   "max_output_tokens": 64,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_edcf1628185e4c1caea80b8dbb08dc78_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The provided context does not specify which port the Quill relay listens on.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 143,
+    "input_tokens": 127,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 16,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The provided context does not specify which port the Quill relay listens on.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 457.51,
+  "t_total_ms": 457.93,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.64
+ },
+ "est_cost_usd": 0.00055975,
+ "error": null
+}

@@ -1,0 +1,33 @@
+{
+ "label": "I-TOOL-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:50.726+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 128, \"input\": \"Extract the city and the country: 'I flew to Lyon, France last week.'\", \"text\": {\"format\": {\"type\": \"json_schema\", \"name\": \"place\", \"strict\": true, \"schema\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}, \"country\": {\"type\": \"string\"}}, \"required\": [\"city\", \"country\"], \"additionalProperties\": false}}}}",
+  "body_bytes": 383,
+  "body_sha256": "c3a4336a9303202da5ff615fdca5e4f6095f6f4785ee18b6d4a7e2ba5b3ed604"
+ },
+ "response": {
+  "status": 0,
+  "headers": {},
+  "body": ""
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_total_ms": 0.89,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.58
+ },
+ "est_cost_usd": null,
+ "error": "ReadError: [Errno 32] Broken pipe"
+}

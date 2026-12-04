@@ -1,0 +1,172 @@
+{
+ "label": "L1-39",
+ "phase": "latency",
+ "ts": "2026-12-04T09:23:34.932+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"What does Moss charge per 1,000 retrievals?\", \"stream\": true}",
+  "body_bytes": 206,
+  "body_sha256": "fdd3b5aa9edf52cf455ce4149cc74bf569167df255141e3e1c4c137b91a4e750"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:23:33 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "81",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "d702fb0b95914c759fae24dcfb2d7763",
+   "x-moss-retrieve-ms": "9.6",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399459",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_d702fb0b95914c759fae24dcfb2d7763",
+   "object": "response",
+   "created_at": 1796376214,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_d702fb0b95914c759fae24dcfb2d7763_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Moss charges $0.50 per 1,000 retrievals.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 828,
+    "input_tokens": 809,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 19,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "Moss charges $0.50 per 1,000 retrievals.",
+ "events": [
+  {
+   "t_ms": 416.6,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 416.65,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 416.77,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 416.78,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 416.79,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 428.34,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 443.4,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 458.09,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 472.0,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 486.49,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 501.51,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 502.32,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 502.36,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 502.38,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 502.4,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 416.37,
+  "t_first_event_ms": 416.6,
+  "t_first_delta_ms": 416.79,
+  "t_total_ms": 506.69,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.03
+ },
+ "est_cost_usd": 0.0007355,
+ "error": null
+}

@@ -1,0 +1,3677 @@
+{
+ "run_id": "d3208b01c7",
+ "generated_at": "2026-12-04T10:17:27+00:00",
+ "claims": [
+  {
+   "id": "I-AUTH-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A request with no Authorization token is refused with 401 authentication_error.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "A missing or wrong `Authorization` token",
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:27+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 401,
+      "request_id": "e3ea39285ee44cb684dd0383c99963a8",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "e3ea39285ee44cb684dd0383c99963a8"
+      },
+      "timings": {
+       "t_headers_ms": 376.45,
+       "t_first_delta_ms": null,
+       "t_total_ms": 376.78
+      },
+      "log_file": "results/raw/claims-inference/0002-I-AUTH-01.s1.json",
+      "error": {
+       "message": "Missing bearer token",
+       "type": "authentication_error",
+       "code": "authentication_error",
+       "request_id": "e3ea39285ee44cb684dd0383c99963a8"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-AUTH-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A wrong project key is refused with 401 authentication_error.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "A missing or wrong `Authorization` token",
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:27+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 401,
+      "request_id": "e185f3cdb6694dadb91ceb7a17be68b2",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "e185f3cdb6694dadb91ceb7a17be68b2"
+      },
+      "timings": {
+       "t_headers_ms": 1299.03,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1299.3
+      },
+      "log_file": "results/raw/claims-inference/0003-I-AUTH-02.s1.json",
+      "error": {
+       "message": "The project credentials were rejected",
+       "type": "authentication_error",
+       "code": "authentication_error",
+       "request_id": "e185f3cdb6694dadb91ceb7a17be68b2"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-AUTH-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A bearer token with only one of the two values is refused with 401.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "Send `Authorization: Bearer <project_id>:<project_key>`.",
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:29+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 401,
+      "request_id": "f07596f6096c4a74904969e549c30322",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "f07596f6096c4a74904969e549c30322"
+      },
+      "timings": {
+       "t_headers_ms": 1205.41,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1205.64
+      },
+      "log_file": "results/raw/claims-inference/0004-I-AUTH-03.s1.json",
+      "error": {
+       "message": "Send Bearer project_id:project_key",
+       "type": "authentication_error",
+       "code": "authentication_error",
+       "request_id": "f07596f6096c4a74904969e549c30322"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-AUTH-04",
+   "area": "inference",
+   "tier": "must",
+   "kind": "probe",
+   "claim": "The errors table shows no `code` for 401. Record whether the live 401 body carries `code` and `request_id`.",
+   "doc_url": null,
+   "quote": null,
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:30+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 401,
+      "request_id": "fbadb89090834f64b811490cf789b426",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "fbadb89090834f64b811490cf789b426"
+      },
+      "timings": {
+       "t_headers_ms": 309.9,
+       "t_first_delta_ms": null,
+       "t_total_ms": 310.26
+      },
+      "log_file": "results/raw/claims-inference/0005-I-AUTH-04.s1.json",
+      "error": {
+       "message": "Missing bearer token",
+       "type": "authentication_error",
+       "code": "authentication_error",
+       "request_id": "fbadb89090834f64b811490cf789b426"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "error.code: expected absent, got 'authentication_error'"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "I-CACHE-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An identical repeated request is answered from the reply cache and reports 0 input tokens; X-Moss-Cache off skips it.",
+   "doc_url": "https://docs.moss.dev/docs/inference/pricing",
+   "quote": "It answers a repeated request without a model call, and the reply reports 0 prompt tokens",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:45+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "first",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "46011bda8f9d413f998846d95e57a408",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "46011bda8f9d413f998846d95e57a408",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "1",
+       "x-ratelimit-remaining-tokens": "2399898",
+       "x-ratelimit-reset-requests": "2s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 393.36,
+       "t_first_delta_ms": null,
+       "t_total_ms": 394.4
+      },
+      "log_file": "results/raw/claims-inference/0053-I-CACHE-01.first.json",
+      "id": "resp_46011bda8f9d413f998846d95e57a408",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 109,
+       "input_tokens": 107,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 2,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "repeat",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "1c7720cd3728410ea240df26c92ec1bc",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "1c7720cd3728410ea240df26c92ec1bc",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "7",
+       "x-ratelimit-remaining-tokens": "2399897",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 318.56,
+       "t_first_delta_ms": null,
+       "t_total_ms": 319.46
+      },
+      "log_file": "results/raw/claims-inference/0054-I-CACHE-01.repeat.json",
+      "id": "resp_1c7720cd3728410ea240df26c92ec1bc",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 1,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 3,
+     "name": "cache-off",
+     "quote": "| `X-Moss-Cache` | `on` | `off` skips the reply cache. |",
+     "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+     "observed": {
+      "status": "completed",
+      "request_id": "9826681a79754ff6bdc1d263a0b2aa76",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "9826681a79754ff6bdc1d263a0b2aa76",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "8",
+       "x-ratelimit-remaining-tokens": "2399897",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 393.47,
+       "t_first_delta_ms": null,
+       "t_total_ms": 394.54
+      },
+      "log_file": "results/raw/claims-inference/0055-I-CACHE-01.cache-off.json",
+      "id": "resp_9826681a79754ff6bdc1d263a0b2aa76",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 109,
+       "input_tokens": 107,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 2,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-CACHE-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "On Chat Completions a reply-cache hit reports 0 prompt tokens.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+   "quote": "`0` on a reply-cache hit, which is free.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:47+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "first",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "b4e9b6ab1ffa49e0ba28bf7e9ab2b469",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "b4e9b6ab1ffa49e0ba28bf7e9ab2b469",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399897",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 388.33,
+       "t_first_delta_ms": null,
+       "t_total_ms": 388.92
+      },
+      "log_file": "results/raw/claims-inference/0056-I-CACHE-02.first.json",
+      "id": "chatcmpl-b4e9b6ab1ffa49e0ba28bf7e9ab2b469",
+      "object": "chat.completion",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "prompt_tokens": 108,
+       "completion_tokens": 2,
+       "total_tokens": 110,
+       "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "repeat",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "0002a9d263da48d1ab3142633caad9bb",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "0002a9d263da48d1ab3142633caad9bb",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399897",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 318.14,
+       "t_first_delta_ms": null,
+       "t_total_ms": 318.74
+      },
+      "log_file": "results/raw/claims-inference/0057-I-CACHE-02.repeat.json",
+      "id": "chatcmpl-0002a9d263da48d1ab3142633caad9bb",
+      "object": "chat.completion",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 1,
+       "total_tokens": 1,
+       "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-CHAT-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A plain Chat Completions call returns one choice with no logprobs.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+   "quote": "| `choices` | One choice, with no `logprobs`. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:41+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "ecfefb0a149f424d88162b23ae250953",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "ecfefb0a149f424d88162b23ae250953",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399903",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 394.51,
+       "t_first_delta_ms": null,
+       "t_total_ms": 395.11
+      },
+      "log_file": "results/raw/claims-inference/0032-I-CHAT-01.s1.json",
+      "id": "chatcmpl-ecfefb0a149f424d88162b23ae250953",
+      "object": "chat.completion",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "prompt_tokens": 93,
+       "completion_tokens": 2,
+       "total_tokens": 95,
+       "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-ERR-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A model name Moss does not serve is refused with 400 model_not_found.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "A model name Moss does not serve",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:49+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "b71e191580ce4857a65461d4ef5e28cc",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "b71e191580ce4857a65461d4ef5e28cc"
+      },
+      "timings": {
+       "t_headers_ms": 322.17,
+       "t_first_delta_ms": null,
+       "t_total_ms": 322.97
+      },
+      "log_file": "results/raw/claims-inference/0058-I-ERR-01.s1.json",
+      "error": {
+       "message": "Unknown model moss/does-not-exist. Send model moss/fastlane-1, or a vendor model name with your own key in X-Moss-Provider-Key.",
+       "type": "invalid_request_error",
+       "code": "model_not_found",
+       "request_id": "b71e191580ce4857a65461d4ef5e28cc"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-ERR-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A vendor's own model name without a provider key is refused with 400 missing_provider_key.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "A vendor's own model name, such as `gpt-6-luna`, without your key",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:49+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "499d82bdb6d74f3686c7bd2db93b93f7",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "499d82bdb6d74f3686c7bd2db93b93f7"
+      },
+      "timings": {
+       "t_headers_ms": 326.48,
+       "t_first_delta_ms": null,
+       "t_total_ms": 327.49
+      },
+      "log_file": "results/raw/claims-inference/0059-I-ERR-02.s1.json",
+      "error": {
+       "message": "Model gpt-6-luna runs on your own openai key. Send the key in the X-Moss-Provider-Key header, or send model moss/fastlane-1.",
+       "type": "invalid_request_error",
+       "code": "missing_provider_key",
+       "request_id": "499d82bdb6d74f3686c7bd2db93b93f7"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-ERR-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A body over 4 MB is refused with 413.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "A body over 4 MB",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:50+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 413,
+      "request_id": "b0e4c945c9434a06b7b70e967c0507e2",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "b0e4c945c9434a06b7b70e967c0507e2"
+      },
+      "timings": {
+       "t_headers_ms": 374.96,
+       "t_first_delta_ms": null,
+       "t_total_ms": 375.71
+      },
+      "log_file": "results/raw/claims-inference/0060-I-ERR-03.s1.json",
+      "error": {
+       "message": "The request body is larger than 4194304 bytes",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "b0e4c945c9434a06b7b70e967c0507e2"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-ERR-04",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A prompt over the 262,144-token window (about 300k tokens, 1.5 MB) is refused with 400 context_length_exceeded.",
+   "doc_url": "https://docs.moss.dev/docs/inference/models",
+   "quote": "A prompt that does not fit the window returns `400` with `code` `context_length_exceeded`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:23+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "300fda021cea450c97d70bb17f677ea2",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "300fda021cea450c97d70bb17f677ea2"
+      },
+      "timings": {
+       "t_headers_ms": 2246.89,
+       "t_first_delta_ms": null,
+       "t_total_ms": 2247.2
+      },
+      "log_file": "results/raw/claims-inference/0070-I-ERR-04.s1.json",
+      "error": {
+       "message": "This request has about 375096 prompt tokens. The limit is 262144.",
+       "type": "invalid_request_error",
+       "code": "context_length_exceeded",
+       "request_id": "300fda021cea450c97d70bb17f677ea2"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-ERR-05",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "On the Moss key an Anthropic model refuses temperature with 400 unsupported_parameter before the vendor is called.",
+   "doc_url": "https://docs.moss.dev/docs/inference/models",
+   "quote": "A request that sets any other field returns `400 unsupported_parameter` before the vendor is called.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:25+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "82d3ffe346e445499c9657c7004edaec",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "82d3ffe346e445499c9657c7004edaec"
+      },
+      "timings": {
+       "t_headers_ms": 388.58,
+       "t_first_delta_ms": null,
+       "t_total_ms": 388.9
+      },
+      "log_file": "results/raw/claims-inference/0071-I-ERR-05.s1.json",
+      "error": {
+       "message": "temperature is not supported for model anthropic/claude-haiku-5.5. Remove it from the request.",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "82d3ffe346e445499c9657c7004edaec"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-MODELS-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "GET /v1/models returns an OpenAI-shaped list that includes moss/fastlane-1.",
+   "doc_url": "https://docs.moss.dev/docs/inference/models",
+   "quote": "`GET /v1/models` returns the models served now, in OpenAI's list shape.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:31+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "d653a9e7c7d54642b31bc64df39dd730",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d653a9e7c7d54642b31bc64df39dd730"
+      },
+      "timings": {
+       "t_headers_ms": 311.92,
+       "t_first_delta_ms": null,
+       "t_total_ms": 312.14
+      },
+      "log_file": "results/raw/claims-inference/0007-I-MODELS-01.s1.json",
+      "object": "list"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-MODELS-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "probe",
+   "claim": "The docs show GET /v1/models with an Authorization header. Record what it returns with no token and with a garbage token.",
+   "doc_url": null,
+   "quote": null,
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:31+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "no-token",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "36b06116ad9448d694706561d1fa885b",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "36b06116ad9448d694706561d1fa885b"
+      },
+      "timings": {
+       "t_headers_ms": 346.94,
+       "t_first_delta_ms": null,
+       "t_total_ms": 347.52
+      },
+      "log_file": "results/raw/claims-inference/0008-I-MODELS-02.no-token.json",
+      "object": "list"
+     },
+     "verdict": "OBSERVED",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "garbage-token",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "94c1a765897645ee83d565600c7c496d",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "94c1a765897645ee83d565600c7c496d"
+      },
+      "timings": {
+       "t_headers_ms": 311.6,
+       "t_first_delta_ms": null,
+       "t_total_ms": 312.01
+      },
+      "log_file": "results/raw/claims-inference/0009-I-MODELS-02.garbage-token.json",
+      "object": "list"
+     },
+     "verdict": "OBSERVED",
+     "diffs": []
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "id": "I-REQID-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A refused response still carries X-Moss-Request-Id.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "Every response carries `X-Moss-Request-Id`, a refused one included.",
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:30+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 401,
+      "request_id": "3a63245626a840e987e2f0e6bab27663",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "3a63245626a840e987e2f0e6bab27663"
+      },
+      "timings": {
+       "t_headers_ms": 316.3,
+       "t_first_delta_ms": null,
+       "t_total_ms": 316.72
+      },
+      "log_file": "results/raw/claims-inference/0006-I-REQID-01.s1.json",
+      "error": {
+       "message": "Send Bearer project_id:project_key",
+       "type": "authentication_error",
+       "code": "authentication_error",
+       "request_id": "3a63245626a840e987e2f0e6bab27663"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A plain Responses call completes, reports the model that answered and has store false.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "| `store` | Always `false`. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:32+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "994a364d4a8042a3991c6412677ad68d",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "994a364d4a8042a3991c6412677ad68d",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399902",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 383.83,
+       "t_first_delta_ms": null,
+       "t_total_ms": 384.02
+      },
+      "log_file": "results/raw/claims-inference/0010-I-RESP-01.s1.json",
+      "id": "resp_994a364d4a8042a3991c6412677ad68d",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 95,
+       "input_tokens": 93,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 2,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "With no model field the reply names moss/fastlane-1.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "The current id of the model that answered: `moss/fastlane-1` when you sent none or `moss`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:32+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "9cf77947940c4facb81174dd4e097f92",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "9cf77947940c4facb81174dd4e097f92",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399904",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 344.32,
+       "t_first_delta_ms": null,
+       "t_total_ms": 345.08
+      },
+      "log_file": "results/raw/claims-inference/0011-I-RESP-02.s1.json",
+      "id": "resp_9cf77947940c4facb81174dd4e097f92",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 1,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "The deprecated alias `moss` works and the reply shows moss/fastlane-1.",
+   "doc_url": "https://docs.moss.dev/docs/inference/models",
+   "quote": "`moss` still works as a deprecated alias of `moss/fastlane-1`. The reply shows `moss/fastlane-1`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:32+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "67636f14853749119811b8f0c0dbc4cc",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "67636f14853749119811b8f0c0dbc4cc",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399903",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 1159.33,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1159.8
+      },
+      "log_file": "results/raw/claims-inference/0012-I-RESP-03.s1.json",
+      "id": "resp_67636f14853749119811b8f0c0dbc4cc",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 1,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-04",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "previous_response_id is refused with 400 unsupported_parameter and the message names the field.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "These return `400` with `type` `invalid_request_error`, `code` `unsupported_parameter`, and a message that names the field:",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:33+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "d0f9bc75147b46e1b7745f5a92e2303d",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d0f9bc75147b46e1b7745f5a92e2303d"
+      },
+      "timings": {
+       "t_headers_ms": 403.33,
+       "t_first_delta_ms": null,
+       "t_total_ms": 403.67
+      },
+      "log_file": "results/raw/claims-inference/0013-I-RESP-04.s1.json",
+      "error": {
+       "message": "previous_response_id is not supported. Send the whole conversation in input.",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "d0f9bc75147b46e1b7745f5a92e2303d"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-05",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "conversation is refused with 400 unsupported_parameter.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "`previous_response_id` and `conversation`. Nothing is stored, so send the whole conversation in `input`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:34+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "5e93e2e333cb4827bba1b8dc8804a5e8",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "5e93e2e333cb4827bba1b8dc8804a5e8"
+      },
+      "timings": {
+       "t_headers_ms": 317.87,
+       "t_first_delta_ms": null,
+       "t_total_ms": 318.16
+      },
+      "log_file": "results/raw/claims-inference/0014-I-RESP-05.s1.json",
+      "error": {
+       "message": "conversation is not supported. Send the whole conversation in input.",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "5e93e2e333cb4827bba1b8dc8804a5e8"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-06",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A field set to null counts as left out, even one that is otherwise refused.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "A field set to `null` counts as left out.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:34+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "8b74ba7137134e44b03930df667658d2",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "8b74ba7137134e44b03930df667658d2",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399902",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 372.34,
+       "t_first_delta_ms": null,
+       "t_total_ms": 372.82
+      },
+      "log_file": "results/raw/claims-inference/0015-I-RESP-06.s1.json",
+      "id": "resp_8b74ba7137134e44b03930df667658d2",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 1,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-07",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A field that is not in the accepted list (max_tool_calls) is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "Any field not listed under [Request](#request), such as `max_tool_calls` or `top_logprobs`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:35+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "d06e714938b8429c80ddb3e28b64947f",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d06e714938b8429c80ddb3e28b64947f"
+      },
+      "timings": {
+       "t_headers_ms": 349.04,
+       "t_first_delta_ms": null,
+       "t_total_ms": 349.42
+      },
+      "log_file": "results/raw/claims-inference/0016-I-RESP-07.s1.json",
+      "error": {
+       "message": "max_tool_calls is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "d06e714938b8429c80ddb3e28b64947f"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-08",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "instructions given as a list is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "A list returns `400`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:35+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "6e5f1d0e52bb48f6894ce0e2323fa7a3",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "6e5f1d0e52bb48f6894ce0e2323fa7a3"
+      },
+      "timings": {
+       "t_headers_ms": 306.89,
+       "t_first_delta_ms": null,
+       "t_total_ms": 307.09
+      },
+      "log_file": "results/raw/claims-inference/0017-I-RESP-08.s1.json",
+      "error": {
+       "message": "instructions must be a string",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "6e5f1d0e52bb48f6894ce0e2323fa7a3"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-09",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "text.verbosity other than medium is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "`reasoning` fields other than `effort`, such as `summary`, and `text.verbosity` other than `medium`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:35+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "verbosity-low",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "1e09c13e3a9249f3842512eb3fd29ec6",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "1e09c13e3a9249f3842512eb3fd29ec6"
+      },
+      "timings": {
+       "t_headers_ms": 318.51,
+       "t_first_delta_ms": null,
+       "t_total_ms": 318.65
+      },
+      "log_file": "results/raw/claims-inference/0018-I-RESP-09.verbosity-low.json",
+      "error": {
+       "message": "text.verbosity is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "1e09c13e3a9249f3842512eb3fd29ec6"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "reasoning-summary",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "44af049cde4e416792172d8f537d12d2",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "44af049cde4e416792172d8f537d12d2"
+      },
+      "timings": {
+       "t_headers_ms": 306.45,
+       "t_first_delta_ms": null,
+       "t_total_ms": 306.59
+      },
+      "log_file": "results/raw/claims-inference/0019-I-RESP-09.reasoning-summary.json",
+      "error": {
+       "message": "reasoning.summary is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "44af049cde4e416792172d8f537d12d2"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-10",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "OpenAI built-in tools (web_search) are refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "Tools other than `function`, `mcp` and `moss_search`",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:36+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "8758aa73042b42cc82878828fcda27e9",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "8758aa73042b42cc82878828fcda27e9"
+      },
+      "timings": {
+       "t_headers_ms": 306.62,
+       "t_first_delta_ms": null,
+       "t_total_ms": 306.76
+      },
+      "log_file": "results/raw/claims-inference/0020-I-RESP-10.s1.json",
+      "error": {
+       "message": "tools[0] of type web_search is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "8758aa73042b42cc82878828fcda27e9"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-11",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "background true and truncation auto are refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "`background: true`, a non-empty `include`, `prompt`, and `truncation: \"auto\"`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:36+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "background",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "3bd29cf6d0214ccc9da561ddc4a81841",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "3bd29cf6d0214ccc9da561ddc4a81841"
+      },
+      "timings": {
+       "t_headers_ms": 324.53,
+       "t_first_delta_ms": null,
+       "t_total_ms": 324.9
+      },
+      "log_file": "results/raw/claims-inference/0021-I-RESP-11.background.json",
+      "error": {
+       "message": "background true is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "3bd29cf6d0214ccc9da561ddc4a81841"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "truncation",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "6b889a0c2f1049c49fb19fc45f1095db",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "6b889a0c2f1049c49fb19fc45f1095db"
+      },
+      "timings": {
+       "t_headers_ms": 315.89,
+       "t_first_delta_ms": null,
+       "t_total_ms": 316.14
+      },
+      "log_file": "results/raw/claims-inference/0022-I-RESP-11.truncation.json",
+      "error": {
+       "message": "truncation \"auto\" is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "6b889a0c2f1049c49fb19fc45f1095db"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-12",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A reply cut at max_output_tokens has status incomplete and names the reason.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "A reply cut at this limit has `status` `incomplete`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:37+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "incomplete",
+      "request_id": "92433bbb5aaa4000af2c6649023ea648",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "92433bbb5aaa4000af2c6649023ea648",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "10",
+       "x-ratelimit-remaining-tokens": "2400000",
+       "x-ratelimit-reset-requests": "0s",
+       "x-ratelimit-reset-tokens": "0s"
+      },
+      "timings": {
+       "t_headers_ms": 987.69,
+       "t_first_delta_ms": null,
+       "t_total_ms": 988.28
+      },
+      "log_file": "results/raw/claims-inference/0023-I-RESP-12.s1.json",
+      "id": "resp_92433bbb5aaa4000af2c6649023ea648",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 113,
+       "input_tokens": 97,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 16,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": {
+       "reason": "max_output_tokens"
+      },
+      "output_text": "Rivers are the lifeblood of our planet, dynamic waterways that shape landscapes"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-13",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "store true is ignored (the reply still says store false) and metadata is kept on the response.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "| `metadata` | `{}` | Kept on the response. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:38+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "bf018583d3614d9080f46f807800831e",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "bf018583d3614d9080f46f807800831e",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399903",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 311.69,
+       "t_first_delta_ms": null,
+       "t_total_ms": 311.91
+      },
+      "log_file": "results/raw/claims-inference/0024-I-RESP-13.s1.json",
+      "id": "resp_bf018583d3614d9080f46f807800831e",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 1,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-14",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Unsupported input items (item_reference) and content parts (input_file) are refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "Input items other than those in [Input items](#input-items), such as `item_reference`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:38+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "item-reference",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "22e0ef0df2ec471084ec835d1eb46bab",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "22e0ef0df2ec471084ec835d1eb46bab"
+      },
+      "timings": {
+       "t_headers_ms": 316.94,
+       "t_first_delta_ms": null,
+       "t_total_ms": 317.2
+      },
+      "log_file": "results/raw/claims-inference/0025-I-RESP-14.item-reference.json",
+      "error": {
+       "message": "input[0] of type item_reference is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "22e0ef0df2ec471084ec835d1eb46bab"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "input-file",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "2743952bd4004c7abba7528d29e550c4",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "2743952bd4004c7abba7528d29e550c4"
+      },
+      "timings": {
+       "t_headers_ms": 316.54,
+       "t_first_delta_ms": null,
+       "t_total_ms": 316.95
+      },
+      "log_file": "results/raw/claims-inference/0026-I-RESP-14.input-file.json",
+      "error": {
+       "message": "input[0].content[0] of type input_file is not supported",
+       "type": "invalid_request_error",
+       "code": "unsupported_parameter",
+       "request_id": "2743952bd4004c7abba7528d29e550c4"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RESP-15",
+   "area": "inference",
+   "tier": "must",
+   "kind": "probe",
+   "claim": "The docs say moss/fastlane-1 reads text only but list no error for an image. Record what an input_image does.",
+   "doc_url": null,
+   "quote": null,
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:39+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "4f6d384ca0ea46b48c21b9352cf28b7c",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "4f6d384ca0ea46b48c21b9352cf28b7c",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399853",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 354.37,
+       "t_first_delta_ms": null,
+       "t_total_ms": 354.78
+      },
+      "log_file": "results/raw/claims-inference/0027-I-RESP-15.s1.json",
+      "error": {
+       "message": "At most 0 image(s) may be provided in one prompt. (parameter=image)",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "4f6d384ca0ea46b48c21b9352cf28b7c"
+      }
+     },
+     "verdict": "OBSERVED",
+     "diffs": []
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "id": "I-RETR-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A call that names an index is grounded in it and reports the search time in X-Moss-Retrieve-Ms.",
+   "doc_url": "https://docs.moss.dev/docs/inference/retrieval",
+   "quote": "The reply header `X-Moss-Retrieve-Ms` holds how long the search took, in milliseconds.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:16+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "ac4d0a3b69da44a3a54905fd88039054",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "ac4d0a3b69da44a3a54905fd88039054",
+       "x-moss-retrieve-ms": "2155.9",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "10",
+       "x-ratelimit-remaining-tokens": "2400000",
+       "x-ratelimit-reset-requests": "0s",
+       "x-ratelimit-reset-tokens": "0s"
+      },
+      "timings": {
+       "t_headers_ms": 2725.16,
+       "t_first_delta_ms": null,
+       "t_total_ms": 2725.43
+      },
+      "log_file": "results/raw/claims-inference/0001-I-RETR-01.s1.json",
+      "id": "resp_ac4d0a3b69da44a3a54905fd88039054",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 629,
+       "input_tokens": 614,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 15,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "The Quill relay listens on port 48213."
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RETR-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "X-Moss-Retrieve off skips the search even when an index is named, so the canary fact is not in the prompt.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+   "quote": "`off` skips the search before the model runs, even when indexes are named.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:42+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "edcf1628185e4c1caea80b8dbb08dc78",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "edcf1628185e4c1caea80b8dbb08dc78",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399882",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 457.51,
+       "t_first_delta_ms": null,
+       "t_total_ms": 457.93
+      },
+      "log_file": "results/raw/claims-inference/0033-I-RETR-02.s1.json",
+      "id": "resp_edcf1628185e4c1caea80b8dbb08dc78",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 143,
+       "input_tokens": 127,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 16,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "The provided context does not specify which port the Quill relay listens on."
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "usage.input_tokens: expected < 60, got 127"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "I-RETR-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Without X-Moss-Indexes no search runs (no X-Moss-Retrieve-Ms header on the reply).",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+   "quote": "Without it, Moss does not run this search.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:42+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "45bc5a73b4284951b46b78f6fdcd9c97",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "45bc5a73b4284951b46b78f6fdcd9c97",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399882",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 462.77,
+       "t_first_delta_ms": null,
+       "t_total_ms": 463.15
+      },
+      "log_file": "results/raw/claims-inference/0034-I-RETR-03.s1.json",
+      "id": "resp_45bc5a73b4284951b46b78f6fdcd9c97",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 146,
+       "input_tokens": 127,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 19,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "The provided context does not contain information about the port that the Quill relay listens on."
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "header X-Moss-Retrieve-Ms: expected absent, got '0.0'",
+      "usage.input_tokens: expected < 60, got 127"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "I-RETR-04",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Naming 33 indexes is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/inference/retrieval",
+   "quote": "More than 32 names returns `400`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:43+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "5473d10485e54db8bf275f6fdada85cc",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "5473d10485e54db8bf275f6fdada85cc"
+      },
+      "timings": {
+       "t_headers_ms": 472.92,
+       "t_first_delta_ms": null,
+       "t_total_ms": 473.2
+      },
+      "log_file": "results/raw/claims-inference/0035-I-RETR-04.s1.json",
+      "error": {
+       "message": "X-Moss-Indexes names indexes not found in this project: fr-fake-0, fr-fake-1, fr-fake-2, fr-fake-3, fr-fake-4, fr-fake-5, fr-fake-6, fr-fake-7, fr-fake-8, fr-fake-9, fr-fake-10, fr-fake-11, fr-fake-12, fr-fake-13, fr-fake-14, fr-fake-15, fr-fake-16, fr-fake-17, fr-fake-18, fr-fake-19, fr-fake-20, fr",
+       "type": "invalid_request_error",
+       "code": "index_not_found",
+       "request_id": "5473d10485e54db8bf275f6fdada85cc"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RETR-05",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Naming an index that is not in this project is refused with 403 permission_error.",
+   "doc_url": "https://docs.moss.dev/docs/inference/retrieval",
+   "quote": "An index outside this project returns `403`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:43+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "2e47e670b0a94326b5a18f353bcaeb4a",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "2e47e670b0a94326b5a18f353bcaeb4a"
+      },
+      "timings": {
+       "t_headers_ms": 558.03,
+       "t_first_delta_ms": null,
+       "t_total_ms": 558.29
+      },
+      "log_file": "results/raw/claims-inference/0036-I-RETR-05.s1.json",
+      "error": {
+       "message": "X-Moss-Indexes names an index not found in this project: not-my-index-7f3a91",
+       "type": "invalid_request_error",
+       "code": "index_not_found",
+       "request_id": "2e47e670b0a94326b5a18f353bcaeb4a"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "status: expected 403, got 400",
+      "error.type: expected 'permission_error', got 'invalid_request_error'"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "I-RL-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A moss/fastlane-1 reply carries the requests and the tokens rate-limit headers.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "The `tokens` headers come on `moss/fastlane-1` only.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:44+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "927bed0a1dc8457a8259a84ad892f66e",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "927bed0a1dc8457a8259a84ad892f66e",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399903",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 319.61,
+       "t_first_delta_ms": null,
+       "t_total_ms": 319.89
+      },
+      "log_file": "results/raw/claims-inference/0037-I-RL-01.s1.json",
+      "id": "resp_927bed0a1dc8457a8259a84ad892f66e",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 1,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "ok"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-RL-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "probe",
+   "claim": "The limit is \"120 / 10\" (sustained / burst) but the docs do not define burst. Send 15 calls at once and record how many get 429, and check the 429 shape against the docs.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "| Requests per minute (sustained / burst) | 120 / 10 | 300 / 50 |",
+   "explored_before_tag": null,
+   "prediction": "P7",
+   "ran_at": "2026-12-04T09:17:44+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status_histogram": {
+       "200": 14,
+       "429": 1
+      },
+      "sample_429": {
+       "status": 429,
+       "request_id": "e5563a45972344b8a845a2deecc5b7a8",
+       "headers": {
+        "content-type": "application/json",
+        "retry-after": "1",
+        "x-moss-request-id": "e5563a45972344b8a845a2deecc5b7a8",
+        "x-ratelimit-limit-requests": "300",
+        "x-ratelimit-limit-tokens": "2400000",
+        "x-ratelimit-remaining-requests": "0",
+        "x-ratelimit-remaining-tokens": "2400000",
+        "x-ratelimit-reset-requests": "2s",
+        "x-ratelimit-reset-tokens": "0s"
+       },
+       "timings": {
+        "t_headers_ms": 1277.64,
+        "t_first_delta_ms": null,
+        "t_total_ms": 1278.23
+       },
+       "log_file": "results/raw/claims-inference/0045-I-RL-03.s1.b04.json",
+       "error": {
+        "message": "Rate limit reached for project <PROJECT_ID>: too many requests per minute. Please try again in 1s.",
+        "type": "requests",
+        "code": "rate_limit_exceeded",
+        "request_id": "e5563a45972344b8a845a2deecc5b7a8"
+       }
+      },
+      "sample_200": {
+       "status": "completed",
+       "request_id": "ebd25e7056f04bb894f9ae84fe5998c7",
+       "headers": {
+        "content-type": "application/json",
+        "x-moss-request-id": "ebd25e7056f04bb894f9ae84fe5998c7",
+        "x-moss-retrieve-ms": "0.0",
+        "x-ratelimit-limit-requests": "300",
+        "x-ratelimit-limit-tokens": "2400000",
+        "x-ratelimit-remaining-requests": "2",
+        "x-ratelimit-remaining-tokens": "2399901",
+        "x-ratelimit-reset-requests": "2s",
+        "x-ratelimit-reset-tokens": "1s"
+       },
+       "timings": {
+        "t_headers_ms": 1359.22,
+        "t_first_delta_ms": null,
+        "t_total_ms": 1360.11
+       },
+       "log_file": "results/raw/claims-inference/0051-I-RL-03.s1.b00.json",
+       "id": "resp_ebd25e7056f04bb894f9ae84fe5998c7",
+       "object": "response",
+       "model": "moss/fastlane-1",
+       "usage": {
+        "total_tokens": 95,
+        "input_tokens": 93,
+        "input_tokens_details": {
+         "cached_tokens": 0
+        },
+        "output_tokens": 2,
+        "output_tokens_details": {
+         "reasoning_tokens": 0
+        }
+       },
+       "incomplete_details": null,
+       "output_text": "ok"
+      }
+     },
+     "diffs": [],
+     "verdict": "HOLDS"
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-STRM-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A Responses stream sends only documented event types, ends with response.completed and has no [DONE].",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "There is no `data: [DONE]`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:39+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "be8244309b23436d96fb3b0c60cefd7f",
+      "headers": {
+       "content-type": "text/event-stream; charset=utf-8",
+       "x-moss-request-id": "be8244309b23436d96fb3b0c60cefd7f",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399901",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 368.33,
+       "t_first_delta_ms": 368.77,
+       "t_total_ms": 424.64
+      },
+      "log_file": "results/raw/claims-inference/0028-I-STRM-01.s1.json",
+      "id": "resp_be8244309b23436d96fb3b0c60cefd7f",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 105,
+       "input_tokens": 94,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "stream_event_types": [
+       "response.created",
+       "response.in_progress",
+       "response.output_item.added",
+       "response.content_part.added",
+       "response.output_text.delta",
+       "response.output_text.done",
+       "response.content_part.done",
+       "response.output_item.done",
+       "response.completed"
+      ],
+      "output_text": "One, two, three, four, five."
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-STRM-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A Responses stream cut at max_output_tokens ends with response.incomplete.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "| `response.incomplete` | `max_output_tokens` or a content filter cut the reply short. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:40+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "incomplete",
+      "request_id": "a453edbfa5cd4e399057e6441f5f28c6",
+      "headers": {
+       "content-type": "text/event-stream; charset=utf-8",
+       "x-moss-request-id": "a453edbfa5cd4e399057e6441f5f28c6",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399902",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 469.76,
+       "t_first_delta_ms": 470.43,
+       "t_total_ms": 615.55
+      },
+      "log_file": "results/raw/claims-inference/0029-I-STRM-02.s1.json",
+      "id": "resp_a453edbfa5cd4e399057e6441f5f28c6",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 113,
+       "input_tokens": 97,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 16,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": {
+       "reason": "max_output_tokens"
+      },
+      "stream_event_types": [
+       "response.created",
+       "response.in_progress",
+       "response.output_item.added",
+       "response.content_part.added",
+       "response.output_text.delta",
+       "response.output_text.done",
+       "response.content_part.done",
+       "response.output_item.done",
+       "response.incomplete"
+      ],
+      "output_text": "Rivers are the lifeblood of our planet, serving as dynamic arteries that connect"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-STRM-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A Chat Completions stream ends with [DONE] and its last chunk has empty choices and the usage.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+   "quote": "The last chunk before `data: [DONE]` has empty `choices` and the whole reply's `usage`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:40+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "7c9087521acf4403a0fa9f6d0c87fa7c",
+      "headers": {
+       "content-type": "text/event-stream; charset=utf-8",
+       "x-moss-request-id": "7c9087521acf4403a0fa9f6d0c87fa7c",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399903",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 381.84,
+       "t_first_delta_ms": 382.17,
+       "t_total_ms": 684.36
+      },
+      "log_file": "results/raw/claims-inference/0030-I-STRM-03.s1.json",
+      "object": "chat.completion.stream",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "prompt_tokens": 94,
+       "completion_tokens": 11,
+       "total_tokens": 105,
+       "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "stream_event_types": [
+       "chat.completion.chunk",
+       "[DONE]"
+      ],
+      "output_text": "One, two, three, four, five."
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-STRM-04",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "stream_options include_usage false leaves out the usage chunk on Chat Completions.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+   "quote": "`{\"include_usage\": false}` leaves out the usage chunk.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:17:41+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "1b88ea0fe78246209f8774b18c3f2db4",
+      "headers": {
+       "content-type": "text/event-stream; charset=utf-8",
+       "x-moss-request-id": "1b88ea0fe78246209f8774b18c3f2db4",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399901",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 355.99,
+       "t_first_delta_ms": 356.27,
+       "t_total_ms": 356.67
+      },
+      "log_file": "results/raw/claims-inference/0031-I-STRM-04.s1.json",
+      "object": "chat.completion.stream",
+      "model": "moss/fastlane-1",
+      "stream_event_types": [
+       "chat.completion.chunk",
+       "[DONE]"
+      ],
+      "output_text": "One, two, three, four, five."
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-TOOL-01",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "With tool_choice required, moss/fastlane-1 returns a function_call item for a flat function tool.",
+   "doc_url": "https://docs.moss.dev/docs/inference/models",
+   "quote": "Use it for grounded answers, tool calls and structured output.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:25+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "a5d338888f624607952aa7d98ab8fc66",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "a5d338888f624607952aa7d98ab8fc66",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399840",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 495.69,
+       "t_first_delta_ms": null,
+       "t_total_ms": 496.1
+      },
+      "log_file": "results/raw/claims-inference/0072-I-TOOL-01.s1.json",
+      "id": "resp_a5d338888f624607952aa7d98ab8fc66",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 382,
+       "input_tokens": 355,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 27,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-TOOL-02",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "text.format json_schema makes moss/fastlane-1 answer with a JSON object that has the required keys.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "`format` of type `text`, `json_object` or `json_schema`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:26+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "197ba82da9544a9bbc7d22463e8f8bab",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "197ba82da9544a9bbc7d22463e8f8bab",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399893",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s"
+      },
+      "timings": {
+       "t_headers_ms": 306.84,
+       "t_first_delta_ms": null,
+       "t_total_ms": 307.68
+      },
+      "log_file": "results/raw/claims-inference/0073-I-TOOL-02.s1.json",
+      "id": "resp_197ba82da9544a9bbc7d22463e8f8bab",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 10,
+       "input_tokens": 0,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "{\n  \"city\": \"Lyon\",\n  \"country\": \"France\"\n}"
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-TOOL-03",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A forced moss_search comes back as an mcp_call item with server_label moss, and the reply says x-should-retry false.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/responses",
+   "quote": "A `moss_search` call is an `mcp_call` item with `server_label` `\"moss\"` and `name` `\"moss_search\"`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:26+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": "completed",
+      "request_id": "f404db48214c42c886a58be14c265c3e",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "f404db48214c42c886a58be14c265c3e",
+       "x-moss-retrieve-ms": "0.0",
+       "x-ratelimit-limit-requests": "300",
+       "x-ratelimit-limit-tokens": "2400000",
+       "x-ratelimit-remaining-requests": "9",
+       "x-ratelimit-remaining-tokens": "2399764",
+       "x-ratelimit-reset-requests": "1s",
+       "x-ratelimit-reset-tokens": "1s",
+       "x-should-retry": "false"
+      },
+      "timings": {
+       "t_headers_ms": 1554.97,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1556.02
+      },
+      "log_file": "results/raw/claims-inference/0074-I-TOOL-03.s1.json",
+      "id": "resp_f404db48214c42c886a58be14c265c3e",
+      "object": "response",
+      "model": "moss/fastlane-1",
+      "usage": {
+       "total_tokens": 1494,
+       "input_tokens": 1448,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 46,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "incomplete_details": null,
+      "output_text": "The Orchid plan allows **17 concurrent sessions per workspace**."
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-TOOL-04",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "moss_search validation - top_k over 20 and a second moss_search entry are each refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/inference/moss-search",
+   "quote": "Passages for each search, 1 to 20. The default is 5.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:28+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "top-k-21",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "1e7bb228bcb545ccb215ce0c3fcab4c5",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "1e7bb228bcb545ccb215ce0c3fcab4c5"
+      },
+      "timings": {
+       "t_headers_ms": 308.14,
+       "t_first_delta_ms": null,
+       "t_total_ms": 308.28
+      },
+      "log_file": "results/raw/claims-inference/0075-I-TOOL-04.top-k-21.json",
+      "error": {
+       "message": "tools[0].top_k must be a whole number from 1 to 20",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "1e7bb228bcb545ccb215ce0c3fcab4c5"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "two-entries",
+     "quote": "One `moss_search` entry per request.",
+     "doc_url": "https://docs.moss.dev/docs/inference/moss-search",
+     "observed": {
+      "status": 400,
+      "request_id": "6011f299d2344dcbbdc3c0e4696f4e7a",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "6011f299d2344dcbbdc3c0e4696f4e7a"
+      },
+      "timings": {
+       "t_headers_ms": 306.63,
+       "t_first_delta_ms": null,
+       "t_total_ms": 306.79
+      },
+      "log_file": "results/raw/claims-inference/0076-I-TOOL-04.two-entries.json",
+      "error": {
+       "message": "A request may hold one moss_search tool",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "6011f299d2344dcbbdc3c0e4696f4e7a"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-TOOL-05",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An MCP server_url that is not public https on port 443 is refused with 400 mcp_error / mcp_server_error.",
+   "doc_url": "https://docs.moss.dev/docs/inference/errors-and-limits",
+   "quote": "`server_url` is not a public `https` URL on port 443",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:28+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "869761197e5a4b588ae395a169aab189",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "869761197e5a4b588ae395a169aab189"
+      },
+      "timings": {
+       "t_headers_ms": 371.84,
+       "t_first_delta_ms": null,
+       "t_total_ms": 372.16
+      },
+      "log_file": "results/raw/claims-inference/0077-I-TOOL-05.s1.json",
+      "error": {
+       "message": "server_url must use https",
+       "type": "mcp_error",
+       "code": "mcp_server_error",
+       "request_id": "869761197e5a4b588ae395a169aab189"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "I-TOOL-06",
+   "area": "inference",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An MCP server labelled moss next to moss_search is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/inference/moss-search",
+   "quote": "Beside `moss_search`, an MCP server with `server_label` `moss` returns `400`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T09:19:29+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "f781f6b80d9a4da8967a9eb4237cf535",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "f781f6b80d9a4da8967a9eb4237cf535"
+      },
+      "timings": {
+       "t_headers_ms": 307.71,
+       "t_first_delta_ms": null,
+       "t_total_ms": 307.94
+      },
+      "log_file": "results/raw/claims-inference/0078-I-TOOL-06.s1.json",
+      "error": {
+       "message": "The server_label moss is reserved for the moss_search tool. Give the MCP server another label",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "f781f6b80d9a4da8967a9eb4237cf535"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-AUTH-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Creating a task with no token is refused with 401 authentication_error.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "| `401` | `authentication_error` | The project id or key is not valid. |",
+   "explored_before_tag": true,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:31+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 401,
+      "request_id": "259f1303290f4fc095b06739ee53e072",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "259f1303290f4fc095b06739ee53e072"
+      },
+      "timings": {
+       "t_headers_ms": 1194.28,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1194.76
+      },
+      "log_file": "results/raw/claims-tasks/0001-T-AUTH-01.s1.json",
+      "error": {
+       "message": "Missing bearer token",
+       "type": "authentication_error",
+       "code": "authentication_error",
+       "request_id": "259f1303290f4fc095b06739ee53e072"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-BUDGET-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "probe",
+   "claim": "The docs say calls already running when the cap is reached still finish and bill. With the smallest cap (0.01) record how the task ends and how far usage.cost.model_usd overshoots.",
+   "doc_url": "https://docs.moss.dev/docs/inference/tasks",
+   "quote": "Calls already running when the cap is reached still finish and bill.",
+   "explored_before_tag": null,
+   "prediction": "P8",
+   "ran_at": "2026-12-04T10:17:27+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "create",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "ac1ff0fa3adf423fbe7e0bd494aeb5e5",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "ac1ff0fa3adf423fbe7e0bd494aeb5e5"
+      },
+      "timings": {
+       "t_headers_ms": 345.37,
+       "t_first_delta_ms": null,
+       "t_total_ms": 345.9
+      },
+      "log_file": "results/raw/claims-tasks/0021-T-BUDGET-01.create.json",
+      "error": {
+       "message": "Model moss-fast is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+       "type": "invalid_request_error",
+       "code": "model_not_enabled",
+       "request_id": "ac1ff0fa3adf423fbe7e0bd494aeb5e5"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "status: expected 202, got 400"
+     ]
+    },
+    {
+     "step": 2,
+     "name": "finish",
+     "quote": null,
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "T-CAL-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Calibration. A simple task with no output_schema completes; result.output and verification.passed are null; cost is reported; files can be listed after it ends.",
+   "doc_url": "https://docs.moss.dev/docs/inference/tasks",
+   "quote": "Without one, `result.output` and `verification.passed` are `null`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:48+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "create",
+     "quote": "`POST /v1/tasks` returns the task as `queued`.",
+     "doc_url": "https://docs.moss.dev/docs/inference/tasks",
+     "observed": {
+      "status": 400,
+      "request_id": "0b6b0da1c2264dacb081772a842adb81",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "0b6b0da1c2264dacb081772a842adb81"
+      },
+      "timings": {
+       "t_headers_ms": 346.45,
+       "t_first_delta_ms": null,
+       "t_total_ms": 346.61
+      },
+      "log_file": "results/raw/claims-tasks/0017-T-CAL-01.create.json",
+      "error": {
+       "message": "Model moss-fast is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+       "type": "invalid_request_error",
+       "code": "model_not_enabled",
+       "request_id": "0b6b0da1c2264dacb081772a842adb81"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "status: expected 202, got 400",
+      "status: expected 'queued', got <absent>",
+      "object: expected 'task', got <absent>",
+      "id: expected to match /^task_[0-9a-f]{32}$/, got <absent>"
+     ]
+    },
+    {
+     "step": 2,
+     "name": "finish",
+     "quote": null,
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 3,
+     "name": "files",
+     "quote": "`GET /v1/tasks/{id}/files` returns `{\"object\": \"list\", \"data\": [...]}`, where each item has `path` and `bytes`.",
+     "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 4,
+     "name": "one-file",
+     "quote": null,
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 5,
+     "name": "trace-probe",
+     "quote": null,
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "T-GET-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An unknown task id returns 404 not_found_error, and a Tasks error body carries request_id.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "The body is `{\"error\": {...}}` with `message`, `type`, `code` and `request_id`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:32+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 404,
+      "request_id": "3a78366da68f45bfa864f667b5bd3f0b",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "3a78366da68f45bfa864f667b5bd3f0b"
+      },
+      "timings": {
+       "t_headers_ms": 650.85,
+       "t_first_delta_ms": null,
+       "t_total_ms": 650.97
+      },
+      "log_file": "results/raw/claims-tasks/0002-T-GET-01.s1.json",
+      "error": {
+       "message": "No task with this id in this project",
+       "type": "not_found_error",
+       "code": "not_found_error",
+       "request_id": "3a78366da68f45bfa864f667b5bd3f0b"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-LIFE-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "Idempotent replay returns the same task, a reused key with another body is 422, files are 409 until the task ends, and cancel ends the task as cancelled.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": null,
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:17:23+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "create",
+     "quote": "| `id` | `task_` followed by 32 hex characters. |",
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "4661dc346be3467a95deb53c03944403",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "4661dc346be3467a95deb53c03944403"
+      },
+      "timings": {
+       "t_headers_ms": 1334.32,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1334.93
+      },
+      "log_file": "results/raw/claims-tasks/0018-T-LIFE-01.create.json",
+      "error": {
+       "message": "Model moss-fast is not turned on for this organization",
+       "type": "invalid_request_error",
+       "code": "model_not_enabled",
+       "request_id": "4661dc346be3467a95deb53c03944403"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "status: expected 202, got 400",
+      "id: expected to match /^task_[0-9a-f]{32}$/, got <absent>"
+     ]
+    },
+    {
+     "step": 2,
+     "name": "replay",
+     "quote": "The same `Idempotency-Key` and body returns the first task, with `Idempotent-Replayed: true`.",
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 3,
+     "name": "reused-key",
+     "quote": "The same key with another body returns `422` `idempotency_key_reused`.",
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "06ecf41e42944d818e3cbdc80658efb0",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "06ecf41e42944d818e3cbdc80658efb0"
+      },
+      "timings": {
+       "t_headers_ms": 1251.86,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1252.11
+      },
+      "log_file": "results/raw/claims-tasks/0019-T-LIFE-01.reused-key.json",
+      "error": {
+       "message": "Model moss-fast is not turned on for this organization",
+       "type": "invalid_request_error",
+       "code": "model_not_enabled",
+       "request_id": "06ecf41e42944d818e3cbdc80658efb0"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "status: expected 422, got 400",
+      "error.code: expected 'idempotency_key_reused', got 'model_not_enabled'"
+     ]
+    },
+    {
+     "step": 4,
+     "name": "files-early",
+     "quote": "Both routes return `409` `task_not_finished` until the task ends, and `410` `files_expired` 7 days after it ends.",
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 5,
+     "name": "cancel",
+     "quote": "A queued task is cancelled at once. A running task returns `cancel_requested: true` and ends `cancelled` soon after.",
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 6,
+     "name": "ends-cancelled",
+     "quote": "A running task returns `cancel_requested: true` and ends `cancelled` soon after.",
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    },
+    {
+     "step": 7,
+     "name": "cancel-again",
+     "quote": "A finished task is unchanged.",
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "T-PROBE-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "probe",
+   "claim": "The docs list no route to list tasks. Record what GET /v1/tasks returns.",
+   "doc_url": null,
+   "quote": null,
+   "explored_before_tag": null,
+   "prediction": "P11",
+   "ran_at": "2026-12-04T10:16:43+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 200,
+      "request_id": "9fdc487a37ef47cd94e62c44570cf694",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "9fdc487a37ef47cd94e62c44570cf694"
+      },
+      "timings": {
+       "t_headers_ms": 329.42,
+       "t_first_delta_ms": null,
+       "t_total_ms": 329.85
+      },
+      "log_file": "results/raw/claims-tasks/0016-T-PROBE-01.s1.json",
+      "object": "list"
+     },
+     "verdict": "OBSERVED",
+     "diffs": []
+    }
+   ],
+   "verdict": "OBSERVED"
+  },
+  {
+   "id": "T-TIME-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A task that reaches max_runtime_seconds (60 s, on a page with endless pagination) fails with time_limit.",
+   "doc_url": "https://docs.moss.dev/docs/inference/tasks",
+   "quote": "A task that reaches `max_runtime_seconds` fails with `time_limit`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:17:26+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "create",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "d0309a3d3e7941b78772744f2de8c5d7",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d0309a3d3e7941b78772744f2de8c5d7"
+      },
+      "timings": {
+       "t_headers_ms": 1357.48,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1357.72
+      },
+      "log_file": "results/raw/claims-tasks/0020-T-TIME-01.create.json",
+      "error": {
+       "message": "Model moss-fast is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+       "type": "invalid_request_error",
+       "code": "model_not_enabled",
+       "request_id": "d0309a3d3e7941b78772744f2de8c5d7"
+      }
+     },
+     "verdict": "DEVIATES",
+     "diffs": [
+      "status: expected 202, got 400"
+     ]
+    },
+    {
+     "step": 2,
+     "name": "finish",
+     "quote": null,
+     "doc_url": null,
+     "verdict": "SKIPPED",
+     "diffs": [
+      "missing variable 'task_id'"
+     ]
+    }
+   ],
+   "verdict": "DEVIATES"
+  },
+  {
+   "id": "T-VAL-01",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An unknown top-level field is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "An unknown top-level field returns `400`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:33+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "2c531b763a7b4ccc83455ff9c93784b4",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "2c531b763a7b4ccc83455ff9c93784b4"
+      },
+      "timings": {
+       "t_headers_ms": 661.74,
+       "t_first_delta_ms": null,
+       "t_total_ms": 661.96
+      },
+      "log_file": "results/raw/claims-tasks/0003-T-VAL-01.s1.json",
+      "error": {
+       "message": "Unknown field priority",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "2c531b763a7b4ccc83455ff9c93784b4"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-02",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An environment type other than browser is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "Any other `environment.type` returns `400`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:34+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "5fcca3e598f246bfaa290f0f21976b25",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "5fcca3e598f246bfaa290f0f21976b25"
+      },
+      "timings": {
+       "t_headers_ms": 1153.45,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1153.9
+      },
+      "log_file": "results/raw/claims-tasks/0004-T-VAL-02.s1.json",
+      "error": {
+       "message": "environment must be {\"type\": \"browser\"}; v0 runs browser tasks only",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "5fcca3e598f246bfaa290f0f21976b25"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-03",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An unknown model is refused with 400 model_not_found and the message lists the task model names.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "Any other `model` returns `400` `model_not_found`, which lists the names.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:35+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "d3fd4fed8725492fa2584e6b6dd06c90",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d3fd4fed8725492fa2584e6b6dd06c90"
+      },
+      "timings": {
+       "t_headers_ms": 1185.48,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1185.97
+      },
+      "log_file": "results/raw/claims-tasks/0005-T-VAL-03.s1.json",
+      "error": {
+       "message": "model must be a Moss tier or a Moss catalog model that tasks serve: moss-advanced, moss-balanced, moss-balanced-handoff, moss-fast, moss-fast-beta, anthropic/claude-fable-5.1, anthropic/claude-haiku-5.5, anthropic/claude-opus-5.5, anthropic/claude-sonnet-5.5, deepseek/deepseek-v4.1-flash, deepseek/d",
+       "type": "invalid_request_error",
+       "code": "model_not_found",
+       "request_id": "d3fd4fed8725492fa2584e6b6dd06c90"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-04",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A goal of 20,001 characters is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "| `goal` | required | A string, up to 20,000 characters. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:36+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "666401ad04154735af804d019704221a",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "666401ad04154735af804d019704221a"
+      },
+      "timings": {
+       "t_headers_ms": 1240.29,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1240.78
+      },
+      "log_file": "results/raw/claims-tasks/0006-T-VAL-04.s1.json",
+      "error": {
+       "message": "goal must be text of 1 to 20000 characters",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "666401ad04154735af804d019704221a"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-05",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "max_runtime_seconds outside 60 to 7200 is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "| `limits.max_runtime_seconds` | 1800 | 60 to 7200. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:37+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "below",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "f4da1441fce046c7921640461ad6ab5f",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "f4da1441fce046c7921640461ad6ab5f"
+      },
+      "timings": {
+       "t_headers_ms": 1158.34,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1158.82
+      },
+      "log_file": "results/raw/claims-tasks/0007-T-VAL-05.below.json",
+      "error": {
+       "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "f4da1441fce046c7921640461ad6ab5f"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "above",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "211c0c0156044bea8459a3d4a14c1c9f",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "211c0c0156044bea8459a3d4a14c1c9f"
+      },
+      "timings": {
+       "t_headers_ms": 1282.2,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1282.58
+      },
+      "log_file": "results/raw/claims-tasks/0008-T-VAL-05.above.json",
+      "error": {
+       "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "211c0c0156044bea8459a3d4a14c1c9f"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-06",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "max_cost_usd outside 0.01 to 50 is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "| `limits.max_cost_usd` | 2 | 0.01 to 50. It caps model calls only. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:40+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "below",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "d90d80a778de4094904fc5f6ebe59811",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d90d80a778de4094904fc5f6ebe59811"
+      },
+      "timings": {
+       "t_headers_ms": 305.07,
+       "t_first_delta_ms": null,
+       "t_total_ms": 305.41
+      },
+      "log_file": "results/raw/claims-tasks/0009-T-VAL-06.below.json",
+      "error": {
+       "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "d90d80a778de4094904fc5f6ebe59811"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "above",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "bc2bad217d7f449d8975dda9c34e5a46",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "bc2bad217d7f449d8975dda9c34e5a46"
+      },
+      "timings": {
+       "t_headers_ms": 304.09,
+       "t_first_delta_ms": null,
+       "t_total_ms": 304.3
+      },
+      "log_file": "results/raw/claims-tasks/0010-T-VAL-06.above.json",
+      "error": {
+       "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "bc2bad217d7f449d8975dda9c34e5a46"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-07",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "An output_schema whose type is not object is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "`output_schema` takes a schema with `type` `object`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:40+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "977a76e4b2df4a75935efd2a8ac8a124",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "977a76e4b2df4a75935efd2a8ac8a124"
+      },
+      "timings": {
+       "t_headers_ms": 306.58,
+       "t_first_delta_ms": null,
+       "t_total_ms": 307.55
+      },
+      "log_file": "results/raw/claims-tasks/0011-T-VAL-07.s1.json",
+      "error": {
+       "message": "output_schema must describe one JSON object: its \"type\" must be \"object\". For a list, put it in a property, such as {\"type\": \"object\", \"properties\": {\"items\": {\"type\": \"array\"}}}",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "977a76e4b2df4a75935efd2a8ac8a124"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-08",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "metadata over 4,000 bytes is refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "| `metadata` | none | An object, up to 4,000 bytes. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:41+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "def6cc04083446ffbe735a667d687732",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "def6cc04083446ffbe735a667d687732"
+      },
+      "timings": {
+       "t_headers_ms": 309.7,
+       "t_first_delta_ms": null,
+       "t_total_ms": 310.35
+      },
+      "log_file": "results/raw/claims-tasks/0012-T-VAL-08.s1.json",
+      "error": {
+       "message": "metadata must be an object under 4000 bytes",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "def6cc04083446ffbe735a667d687732"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-09",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A body over 256 KiB is refused with 413.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "The body limit is 256 KiB, and a larger body returns `413`.",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:41+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "s1",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 413,
+      "request_id": "3b6f080b02794c84bb5824409111deac",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "3b6f080b02794c84bb5824409111deac"
+      },
+      "timings": {
+       "t_headers_ms": 1207.68,
+       "t_first_delta_ms": null,
+       "t_total_ms": 1207.95
+      },
+      "log_file": "results/raw/claims-tasks/0013-T-VAL-09.s1.json",
+      "error": {
+       "message": "The request body is larger than 262144 bytes",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "3b6f080b02794c84bb5824409111deac"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T-VAL-10",
+   "area": "tasks",
+   "tier": "must",
+   "kind": "claim",
+   "claim": "A start_url that is not http or https, and an effort outside low/medium/high, are each refused with 400.",
+   "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+   "quote": "| `environment.start_url` | none | An `http` or `https` URL. |",
+   "explored_before_tag": null,
+   "prediction": null,
+   "ran_at": "2026-12-04T10:16:42+00:00",
+   "steps": [
+    {
+     "step": 1,
+     "name": "ftp-url",
+     "quote": null,
+     "doc_url": null,
+     "observed": {
+      "status": 400,
+      "request_id": "d1f37b9775fe47299c33e59e866b21bb",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "d1f37b9775fe47299c33e59e866b21bb"
+      },
+      "timings": {
+       "t_headers_ms": 303.45,
+       "t_first_delta_ms": null,
+       "t_total_ms": 303.64
+      },
+      "log_file": "results/raw/claims-tasks/0014-T-VAL-10.ftp-url.json",
+      "error": {
+       "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "d1f37b9775fe47299c33e59e866b21bb"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    },
+    {
+     "step": 2,
+     "name": "bad-effort",
+     "quote": "| `effort` | `medium` | `low`, `medium` or `high`. |",
+     "doc_url": "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+     "observed": {
+      "status": 400,
+      "request_id": "dee32f99d24e497cadf33eada6f3a91c",
+      "headers": {
+       "content-type": "application/json",
+       "x-moss-request-id": "dee32f99d24e497cadf33eada6f3a91c"
+      },
+      "timings": {
+       "t_headers_ms": 390.37,
+       "t_first_delta_ms": null,
+       "t_total_ms": 390.83
+      },
+      "log_file": "results/raw/claims-tasks/0015-T-VAL-10.bad-effort.json",
+      "error": {
+       "message": "effort must be low, medium or high",
+       "type": "invalid_request_error",
+       "code": "invalid_request_error",
+       "request_id": "dee32f99d24e497cadf33eada6f3a91c"
+      }
+     },
+     "verdict": "HOLDS",
+     "diffs": []
+    }
+   ],
+   "verdict": "HOLDS"
+  }
+ ]
+}

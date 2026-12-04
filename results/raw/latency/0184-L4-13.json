@@ -1,0 +1,192 @@
+{
+ "label": "L4-13",
+ "phase": "latency",
+ "ts": "2026-12-04T10:07:36.392+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"What is the request body size limit of POST /v1/tasks?\", \"stream\": true}",
+  "body_bytes": 217,
+  "body_sha256": "c8ea4745c43bc425a89e42a03629d9183ad3124f06833c121d3d7cacedb2b9a5"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 10:07:35 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "70",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "249f201caa9546ab9c46b0068cc578be",
+   "x-moss-retrieve-ms": "10.9",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399509",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_249f201caa9546ab9c46b0068cc578be",
+   "object": "response",
+   "created_at": 1796378855,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_249f201caa9546ab9c46b0068cc578be_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The request body size limit for POST /v1/tasks is 256 KiB; a larger body returns `413`.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 1257,
+    "input_tokens": 1228,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 29,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The request body size limit for POST /v1/tasks is 256 KiB; a larger body returns `413`.",
+ "events": [
+  {
+   "t_ms": 1282.1,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 1282.17,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 1282.42,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 1282.43,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 1282.44,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1289.07,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1385.49,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1385.61,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1385.67,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1385.71,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1385.74,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1385.78,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1392.83,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1407.37,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1423.02,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1438.17,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1438.34,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 1438.36,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 1438.38,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 1438.39,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 1281.83,
+  "t_first_event_ms": 1282.1,
+  "t_first_delta_ms": 1282.44,
+  "t_total_ms": 1579.48,
+  "new_connection": true,
+  "tcp_connect_ms": 16.02,
+  "tls_ms": 20.23,
+  "t_request_sent_ms": 44.02
+ },
+ "est_cost_usd": 0.00067471,
+ "error": null
+}

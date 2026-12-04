@@ -1,0 +1,78 @@
+{
+ "label": "I-CHAT-01.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:42.127+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/chat/completions",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_tokens\": 32, \"messages\": [{\"role\": \"user\", \"content\": \"Reply with the single word: ok\"}]}",
+  "body_bytes": 123,
+  "body_sha256": "bd5cf01d7f62e82d966d0a19395b192e953f27f7715ac050264055c02f0b9e21"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "404",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:41 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "ecfefb0a149f424d88162b23ae250953",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399903",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "chatcmpl-ecfefb0a149f424d88162b23ae250953",
+   "object": "chat.completion",
+   "created": 1796375861,
+   "model": "moss/fastlane-1",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "ok"
+     },
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 2,
+    "total_tokens": 95,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "ok",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 394.51,
+  "t_total_ms": 395.11,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.56
+ },
+ "est_cost_usd": 0.00052675,
+ "error": null
+}

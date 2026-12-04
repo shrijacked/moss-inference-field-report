@@ -1,0 +1,51 @@
+{
+ "label": "halcyon-task",
+ "phase": "learn",
+ "ts": "2026-12-04T10:18:57.971+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-d3208b01c7-learn-halcyon"
+  },
+  "body": "{\"goal\": \"Open the start URL and answer this question: What is the default admin port of the Halcyon router? Give the answer, the URL of the page where you found it, and the exact sentence from the page that states it.\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/kb/halcyon.html\"}, \"model\": \"moss-fast\", \"effort\": \"medium\", \"limits\": {\"max_runtime_seconds\": 180, \"max_cost_usd\": 0.25}, \"output_schema\": {\"type\": \"object\", \"properties\": {\"answer\": {\"type\": \"string\"}, \"source_url\": {\"type\": \"string\"}, \"quote\": {\"type\": \"string\"}}, \"required\": [\"answer\", \"source_url\", \"quote\"], \"additionalProperties\": false}}",
+  "body_bytes": 673,
+  "body_sha256": "5265aea054b167b7ee0987dd5522075f0b75fc8ac4c5060e22897e15cfad45ae"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "184",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:18:57 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "fa10bb6056d946fcb655d70bbde99dbb",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model moss-fast is not turned on for this organization",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "fa10bb6056d946fcb655d70bbde99dbb"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 313.39,
+  "t_total_ms": 313.51,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.36
+ },
+ "est_cost_usd": null,
+ "error": null
+}

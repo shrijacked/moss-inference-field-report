@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-07.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:35.439+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"max_tool_calls\": 3}",
+  "body_bytes": 69,
+  "body_sha256": "de8ac9f204c540cc4bc3f1bb98aaddd53e0138aa82efffebd661b909c1aa7aef"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "165",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:34 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "2",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "d06e714938b8429c80ddb3e28b64947f",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "max_tool_calls is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "d06e714938b8429c80ddb3e28b64947f"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 349.04,
+  "t_total_ms": 349.42,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.69
+ },
+ "est_cost_usd": null,
+ "error": null
+}

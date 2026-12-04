@@ -1,0 +1,176 @@
+{
+ "label": "L1-35",
+ "phase": "latency",
+ "ts": "2026-12-04T09:23:29.861+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"What is the largest allowed limits.max_runtime_seconds for a Moss task?\", \"stream\": true}",
+  "body_bytes": 234,
+  "body_sha256": "9cf08e537d9b5fae6760562ee4733ee9db6378faa2b66b694f00a45d1475260f"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:23:28 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "68",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "91eda9d706dc40189a881c5e6ace1b18",
+   "x-moss-retrieve-ms": "11.4",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399526",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_91eda9d706dc40189a881c5e6ace1b18",
+   "object": "response",
+   "created_at": 1796376209,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_91eda9d706dc40189a881c5e6ace1b18_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The largest allowed `limits.max_runtime_seconds` for a Moss task is 7,200 seconds.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 1159,
+    "input_tokens": 1136,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 23,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The largest allowed `limits.max_runtime_seconds` for a Moss task is 7,200 seconds.",
+ "events": [
+  {
+   "t_ms": 458.65,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 458.71,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 459.02,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 459.14,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 459.16,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 466.13,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 481.19,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 580.42,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 580.66,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 580.74,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 580.79,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 580.83,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 580.91,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 580.92,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 580.96,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 581.05,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 458.34,
+  "t_first_event_ms": 458.65,
+  "t_first_delta_ms": 459.16,
+  "t_total_ms": 582.45,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.58
+ },
+ "est_cost_usd": 0.00064121,
+ "error": null
+}

@@ -1,0 +1,148 @@
+{
+ "label": "halcyon-first",
+ "phase": "learn",
+ "ts": "2026-12-04T10:18:57.652+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"stream\": true, \"max_output_tokens\": 48, \"instructions\": \"Answer only from the provided context, in one short sentence. If the context does not contain the answer, reply with exactly: MISS\", \"input\": \"What is the default admin port of the Halcyon router?\"}",
+  "body_bytes": 285,
+  "body_sha256": "18cb8167261df1f0c01db33d96c3f9339c01bc7781eebb686c365d43d7b95d4d"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 10:18:56 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "73",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "d771a19035a74b82b5aebd10dc1304dd",
+   "x-moss-retrieve-ms": "11.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399498",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_d771a19035a74b82b5aebd10dc1304dd",
+   "object": "response",
+   "created_at": 1796379537,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer only from the provided context, in one short sentence. If the context does not contain the answer, reply with exactly: MISS",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_d771a19035a74b82b5aebd10dc1304dd_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "MISS",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 611,
+    "input_tokens": 609,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 2,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "MISS",
+ "events": [
+  {
+   "t_ms": 387.12,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 387.18,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 387.19,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 387.2,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 387.21,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 398.92,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 398.94,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 398.94,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 398.95,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 387.01,
+  "t_first_event_ms": 387.12,
+  "t_first_delta_ms": 387.21,
+  "t_total_ms": 400.52,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.57
+ },
+ "est_cost_usd": 0.00065575,
+ "error": null
+}

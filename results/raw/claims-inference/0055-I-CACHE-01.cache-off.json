@@ -1,0 +1,107 @@
+{
+ "label": "I-CACHE-01.cache-off",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:47.912+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 32, \"input\": \"Reply with the single word: ok. (ref f824ca2864dc)\"}",
+  "body_bytes": 116,
+  "body_sha256": "a10b2da8ed719a067a1a18cfe96b0204a3ddbb7240086b5118a4fbad89dc2747"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "815",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:47 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "9826681a79754ff6bdc1d263a0b2aa76",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "8",
+   "x-ratelimit-remaining-tokens": "2399897",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_9826681a79754ff6bdc1d263a0b2aa76",
+   "object": "response",
+   "created_at": 1796375867,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": null,
+   "max_output_tokens": 32,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_9826681a79754ff6bdc1d263a0b2aa76_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "ok",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 109,
+    "input_tokens": 107,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 2,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "ok",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 393.47,
+  "t_total_ms": 394.54,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.47
+ },
+ "est_cost_usd": 0.00053025,
+ "error": null
+}

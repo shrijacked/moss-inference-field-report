@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-10.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:36.687+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"tools\": [{\"type\": \"web_search\"}]}",
+  "body_bytes": 83,
+  "body_sha256": "67852fff6b4224b521d282c2f68b36d28509c3efceb71e4bd466bbe1f61eb090"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "178",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:35 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "1",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "8758aa73042b42cc82878828fcda27e9",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "tools[0] of type web_search is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "8758aa73042b42cc82878828fcda27e9"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 306.62,
+  "t_total_ms": 306.76,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.42
+ },
+ "est_cost_usd": null,
+ "error": null
+}

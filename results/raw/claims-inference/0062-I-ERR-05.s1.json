@@ -1,0 +1,33 @@
+{
+ "label": "I-ERR-05.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:50.720+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"anthropic/claude-haiku-5.5\", \"input\": \"Say ok.\", \"max_output_tokens\": 16, \"temperature\": 0.2}",
+  "body_bytes": 104,
+  "body_sha256": "dbf99ac65c5c68cd413899fc0b897d80d0c9dce598198466368157afbebd60b0"
+ },
+ "response": {
+  "status": 0,
+  "headers": {},
+  "body": ""
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_total_ms": 1.06,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.69
+ },
+ "est_cost_usd": null,
+ "error": "ReadError: [Errno 32] Broken pipe"
+}

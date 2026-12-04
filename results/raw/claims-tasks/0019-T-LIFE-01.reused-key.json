@@ -1,0 +1,51 @@
+{
+ "label": "T-LIFE-01.reused-key",
+ "phase": "claims-tasks",
+ "ts": "2026-12-04T10:17:25.825+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-d3208b01c7-life"
+  },
+  "body": "{\"goal\": \"A different goal with the same key.\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g3-p1.html\"}, \"model\": \"moss-fast\", \"limits\": {\"max_runtime_seconds\": 120, \"max_cost_usd\": 0.1}}",
+  "body_bytes": 250,
+  "body_sha256": "b5949453edd96f0c01512a77e0fe46f759246ad17b23312b3f7899fe81a4acd4"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "184",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:17:25 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "06ecf41e42944d818e3cbdc80658efb0",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model moss-fast is not turned on for this organization",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "06ecf41e42944d818e3cbdc80658efb0"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1251.86,
+  "t_total_ms": 1252.11,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.97
+ },
+ "est_cost_usd": null,
+ "error": null
+}

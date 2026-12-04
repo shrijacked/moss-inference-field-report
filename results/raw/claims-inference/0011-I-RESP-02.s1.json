@@ -1,0 +1,106 @@
+{
+ "label": "I-RESP-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:32.819+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"input\": \"Reply with the single word: ok\", \"max_output_tokens\": 32}",
+  "body_bytes": 68,
+  "body_sha256": "4e1189e0323a7b6dbf6f9c59f60b7c7ef9ce15ba317abde023ad6dfe675f47bd"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "811",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:31 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "9cf77947940c4facb81174dd4e097f92",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399904",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_9cf77947940c4facb81174dd4e097f92",
+   "object": "response",
+   "created_at": 1796375852,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": null,
+   "max_output_tokens": 32,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_9cf77947940c4facb81174dd4e097f92_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "ok",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 1,
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 1,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "ok",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 344.32,
+  "t_total_ms": 345.08,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.49
+ },
+ "est_cost_usd": 0.0,
+ "error": null
+}

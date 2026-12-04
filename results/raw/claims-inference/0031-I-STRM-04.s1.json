@@ -1,0 +1,67 @@
+{
+ "label": "I-STRM-04.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:41.729+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/chat/completions",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"stream\": true, \"max_tokens\": 64, \"stream_options\": {\"include_usage\": false}, \"messages\": [{\"role\": \"user\", \"content\": \"Count from one to five in words.\"}]}",
+  "body_bytes": 185,
+  "body_sha256": "edcbcfb2c09a2556d2753d7776fe2d4aa0dcbf143e521fa176227b23fc19f6ae"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:17:40 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "1b88ea0fe78246209f8774b18c3f2db4",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399901",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "object": "chat.completion.stream",
+   "model": "moss/fastlane-1",
+   "last_chunk_choices_len": 1,
+   "finish_reason": "stop"
+  }
+ },
+ "output_text": "One, two, three, four, five.",
+ "events": [
+  {
+   "t_ms": 356.27,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 356.31,
+   "type": "[DONE]"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 355.99,
+  "t_first_event_ms": 356.27,
+  "t_first_delta_ms": 356.27,
+  "t_total_ms": 356.67,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.59
+ },
+ "est_cost_usd": 0.01,
+ "error": null
+}

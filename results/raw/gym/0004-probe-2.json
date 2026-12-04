@@ -1,0 +1,51 @@
+{
+ "label": "probe-2",
+ "phase": "gym",
+ "ts": "2026-12-04T10:18:07.665+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-probe-model-2"
+  },
+  "body": "{\"goal\": \"Open the start URL and reply with the single word: ok\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g1-static.html\"}, \"model\": \"openai/gpt-6-luna\", \"limits\": {\"max_runtime_seconds\": 60, \"max_cost_usd\": 0.05}}",
+  "body_bytes": 280,
+  "body_sha256": "51d5ac84af2040aaad957481fb2d4db10156b7de7273acca607c8378802964a9"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "346",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:18:07 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "89ee646098c64207833c908d47ce7f3c",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model openai/gpt-6-luna is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "89ee646098c64207833c908d47ce7f3c"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1153.65,
+  "t_total_ms": 1154.12,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.89
+ },
+ "est_cost_usd": null,
+ "error": null
+}

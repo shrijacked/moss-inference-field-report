@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-11.background",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:37.013+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"background\": true}",
+  "body_bytes": 68,
+  "body_sha256": "a4634b800b223b0d5eb399981a81dc14bc9b921c388f0793f66d3d6dda30c61a"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "166",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:35 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "2",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "3bd29cf6d0214ccc9da561ddc4a81841",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "background true is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "3bd29cf6d0214ccc9da561ddc4a81841"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 324.53,
+  "t_total_ms": 324.9,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.37
+ },
+ "est_cost_usd": null,
+ "error": null
+}

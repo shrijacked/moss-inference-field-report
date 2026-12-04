@@ -1,0 +1,157 @@
+{
+ "label": "I-STRM-01.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:40.064+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"stream\": true, \"input\": \"Count from one to five in words.\", \"max_output_tokens\": 64}",
+  "body_bytes": 114,
+  "body_sha256": "fbd390cfa300a90229eefa73b0dc1cdd71225e9ed7f37d51dd92443e1ae158c6"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:17:38 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "be8244309b23436d96fb3b0c60cefd7f",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399901",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_be8244309b23436d96fb3b0c60cefd7f",
+   "object": "response",
+   "created_at": 1796375859,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": null,
+   "max_output_tokens": 64,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_be8244309b23436d96fb3b0c60cefd7f_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "One, two, three, four, five.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 105,
+    "input_tokens": 94,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "One, two, three, four, five.",
+ "events": [
+  {
+   "t_ms": 368.57,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 368.62,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 368.74,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 368.76,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 368.77,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 377.19,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 390.86,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 406.88,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 422.56,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 422.58,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 422.59,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 422.62,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 368.33,
+  "t_first_event_ms": 368.57,
+  "t_first_delta_ms": 368.77,
+  "t_total_ms": 424.64,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.63
+ },
+ "est_cost_usd": 0.00054275,
+ "error": null
+}

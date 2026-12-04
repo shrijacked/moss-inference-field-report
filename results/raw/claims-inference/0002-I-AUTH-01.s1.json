@@ -1,0 +1,51 @@
+{
+ "label": "I-AUTH-01.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:27.964+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "none",
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"max_output_tokens\": 16}",
+  "body_bytes": 73,
+  "body_sha256": "9f2e15ac649df0839c5c06d1281d2e2caf24f1e2a33caba040f974be96022447"
+ },
+ "response": {
+  "status": 401,
+  "headers": {
+   "content-length": "152",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:27 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "6",
+   "x-moss-box": "gad0514",
+   "x-moss-request-id": "e3ea39285ee44cb684dd0383c99963a8",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Missing bearer token",
+    "type": "authentication_error",
+    "code": "authentication_error",
+    "request_id": "e3ea39285ee44cb684dd0383c99963a8"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 376.45,
+  "t_total_ms": 376.78,
+  "new_connection": true,
+  "tcp_connect_ms": 18.41,
+  "tls_ms": 22.59,
+  "t_request_sent_ms": 41.54
+ },
+ "est_cost_usd": null,
+ "error": null
+}

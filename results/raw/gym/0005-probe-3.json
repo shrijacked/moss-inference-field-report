@@ -1,0 +1,51 @@
+{
+ "label": "probe-3",
+ "phase": "gym",
+ "ts": "2026-12-04T10:18:08.097+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-probe-model-3"
+  },
+  "body": "{\"goal\": \"Open the start URL and reply with the single word: ok\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g1-static.html\"}, \"model\": \"anthropic/claude-haiku-5.5\", \"limits\": {\"max_runtime_seconds\": 60, \"max_cost_usd\": 0.05}}",
+  "body_bytes": 289,
+  "body_sha256": "ef1bf3f8892250d7a2ec0fdf28a0788bb68781477548680f928b7cbd39395e3a"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "201",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:18:07 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "7433e0e93cf1411091e7b9a389c6cf3a",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model anthropic/claude-haiku-5.5 is not turned on for this organization",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "7433e0e93cf1411091e7b9a389c6cf3a"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 417.07,
+  "t_total_ms": 417.23,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.79
+ },
+ "est_cost_usd": null,
+ "error": null
+}

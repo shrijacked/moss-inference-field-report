@@ -1,0 +1,52 @@
+{
+ "label": "I-TOOL-06.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:19:29.523+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"tools\": [{\"type\": \"moss_search\", \"indexes\": [\"fieldreport\"]}, {\"type\": \"mcp\", \"server_label\": \"moss\", \"server_url\": \"https://mcp.deepwiki.com/mcp\"}]}",
+  "body_bytes": 199,
+  "body_sha256": "222643eff9321b76a57a033614b13211b57dfc12b2ac5daea7433405d750d73c"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "227",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:19:28 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "2",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "f781f6b80d9a4da8967a9eb4237cf535",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "The server_label moss is reserved for the moss_search tool. Give the MCP server another label",
+    "type": "invalid_request_error",
+    "code": "invalid_request_error",
+    "request_id": "f781f6b80d9a4da8967a9eb4237cf535"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 307.71,
+  "t_total_ms": 307.94,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.5
+ },
+ "est_cost_usd": null,
+ "error": null
+}

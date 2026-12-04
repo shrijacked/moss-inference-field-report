@@ -1,0 +1,52 @@
+{
+ "label": "I-ERR-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:50.293+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"gpt-6-luna\", \"input\": \"Say ok.\"}",
+  "body_bytes": 43,
+  "body_sha256": "944dfebb9094173f579369b5825dfd071bff4eb7cf7e02a723076a129663d51f"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "257",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:50 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "2",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "499d82bdb6d74f3686c7bd2db93b93f7",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model gpt-6-luna runs on your own openai key. Send the key in the X-Moss-Provider-Key header, or send model moss/fastlane-1.",
+    "type": "invalid_request_error",
+    "code": "missing_provider_key",
+    "request_id": "499d82bdb6d74f3686c7bd2db93b93f7"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 326.48,
+  "t_total_ms": 327.49,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.38
+ },
+ "est_cost_usd": null,
+ "error": null
+}

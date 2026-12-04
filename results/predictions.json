@@ -1,0 +1,111 @@
+{
+ "facts": {
+  "scored": 11,
+  "brier": 0.2304,
+  "right_side": 8
+ },
+ "rows": [
+  {
+   "id": "P1",
+   "confidence": 62,
+   "outcome": 1,
+   "evidence": "cache.c3.stale_answers"
+  },
+  {
+   "id": "P2",
+   "confidence": 88,
+   "outcome": 1,
+   "evidence": "cache.c2.hit_c"
+  },
+  {
+   "id": "P3",
+   "confidence": 55,
+   "outcome": 1,
+   "evidence": "cache.c1.second_call_hits"
+  },
+  {
+   "id": "P4",
+   "confidence": 70,
+   "outcome": 0,
+   "evidence": "cache.c1 hit vs miss p50"
+  },
+  {
+   "id": "P5",
+   "confidence": 25,
+   "outcome": 0,
+   "evidence": "latency.L1.ttft_ms.p50"
+  },
+  {
+   "id": "P5b",
+   "confidence": 60,
+   "outcome": 1,
+   "evidence": "latency.derived.L1_ttft_minus_floor_p50"
+  },
+  {
+   "id": "P6",
+   "confidence": 40,
+   "outcome": 0,
+   "evidence": "latency.derived.gap_120s_ratio"
+  },
+  {
+   "id": "P7",
+   "confidence": 78,
+   "outcome": 1,
+   "evidence": "I-RL-03 status_histogram"
+  },
+  {
+   "id": "P8",
+   "confidence": 45,
+   "outcome": null,
+   "evidence": "tasks_extra.budget_probe_model_usd"
+  },
+  {
+   "id": "P9",
+   "confidence": 60,
+   "outcome": null,
+   "evidence": "gym g6 moss-fast"
+  },
+  {
+   "id": "P10",
+   "confidence": 55,
+   "outcome": null,
+   "evidence": "gym g7 moss-fast"
+  },
+  {
+   "id": "P11",
+   "confidence": 80,
+   "outcome": 0,
+   "evidence": "T-PROBE-01 status"
+  },
+  {
+   "id": "P12",
+   "confidence": 25,
+   "outcome": null,
+   "evidence": "T-CAL-01 trace-probe"
+  },
+  {
+   "id": "P13",
+   "confidence": 40,
+   "outcome": null,
+   "evidence": "T-PROBE-02 not run"
+  },
+  {
+   "id": "P14",
+   "confidence": 75,
+   "outcome": null,
+   "evidence": "tasks_extra.cancel_to_finished_s"
+  },
+  {
+   "id": "P15",
+   "confidence": 70,
+   "outcome": 0,
+   "evidence": "cache.c4.first_fresh_seconds"
+  },
+  {
+   "id": "P16",
+   "confidence": 35,
+   "outcome": 0,
+   "evidence": "grounding answerable_correct"
+  }
+ ]
+}

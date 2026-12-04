@@ -1,0 +1,50 @@
+{
+ "label": "I-ERR-05.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:19:25.837+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"anthropic/claude-haiku-5.5\", \"input\": \"Say ok.\", \"max_output_tokens\": 16, \"temperature\": 0.2}",
+  "body_bytes": 104,
+  "body_sha256": "dbf99ac65c5c68cd413899fc0b897d80d0c9dce598198466368157afbebd60b0"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "228",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:19:25 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "82d3ffe346e445499c9657c7004edaec",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "temperature is not supported for model anthropic/claude-haiku-5.5. Remove it from the request.",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "82d3ffe346e445499c9657c7004edaec"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 388.58,
+  "t_total_ms": 388.9,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.37
+ },
+ "est_cost_usd": null,
+ "error": null
+}

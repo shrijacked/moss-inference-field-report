@@ -1,0 +1,9 @@
+{
+ "facts": {
+  "pages": 19,
+  "chunks": 189,
+  "canaries": 3,
+  "total_chars": 143977,
+  "build_seconds": 13.06
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "label": "q02-with_index",
+ "phase": "grounding",
+ "ts": "2026-12-04T09:20:40.276+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 64, \"instructions\": \"Answer in one short sentence. If you do not know, say that you do not know.\", \"input\": \"What is the request body size limit of POST /v1/tasks?\"}",
+  "body_bytes": 215,
+  "body_sha256": "074be0694b1f32a7edc0b0f9abe7af2d76442fb6b5aa16daaabd138874f0c5cc"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "979",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:20:38 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "267",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "83c1792eb396482295bdca839d745a2c",
+   "x-moss-retrieve-ms": "10.8",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399501",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_83c1792eb396482295bdca839d745a2c",
+   "object": "response",
+   "created_at": 1796376039,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence. If you do not know, say that you do not know.",
+   "max_output_tokens": 64,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_83c1792eb396482295bdca839d745a2c_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The request body size limit for POST /v1/tasks is 256 KiB; a larger body returns HTTP 413.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 1265,
+    "input_tokens": 1235,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 30,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The request body size limit for POST /v1/tasks is 256 KiB; a larger body returns HTTP 413.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 575.24,
+  "t_total_ms": 576.04,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.89
+ },
+ "est_cost_usd": 0.00086125,
+ "error": null
+}

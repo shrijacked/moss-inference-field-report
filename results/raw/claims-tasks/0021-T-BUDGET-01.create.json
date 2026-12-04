@@ -1,0 +1,51 @@
+{
+ "label": "T-BUDGET-01.create",
+ "phase": "claims-tasks",
+ "ts": "2026-12-04T10:17:27.973+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-d3208b01c7-budget"
+  },
+  "body": "{\"goal\": \"Starting at the start URL, the catalog spans several pages linked by Next. Report how many products have the color Blue across all pages, and the sum of their prices in USD.\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g3-p1.html\"}, \"model\": \"moss-fast\", \"limits\": {\"max_runtime_seconds\": 240, \"max_cost_usd\": 0.01}}",
+  "body_bytes": 389,
+  "body_sha256": "e8a826c3505d1b9eec91c69b596b0dd350dd31b70c54e7e1891c726a97dd2bc5"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "338",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:17:26 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "ac1ff0fa3adf423fbe7e0bd494aeb5e5",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model moss-fast is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "ac1ff0fa3adf423fbe7e0bd494aeb5e5"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 345.37,
+  "t_total_ms": 345.9,
+  "new_connection": true,
+  "tcp_connect_ms": 13.74,
+  "tls_ms": 17.81,
+  "t_request_sent_ms": 32.0
+ },
+ "est_cost_usd": null,
+ "error": null
+}

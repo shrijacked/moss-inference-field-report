@@ -1,0 +1,52 @@
+{
+ "label": "I-AUTH-03.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:30.473+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "id_only",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:id_only>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"max_output_tokens\": 16}",
+  "body_bytes": 73,
+  "body_sha256": "9f2e15ac649df0839c5c06d1281d2e2caf24f1e2a33caba040f974be96022447"
+ },
+ "response": {
+  "status": 401,
+  "headers": {
+   "content-length": "166",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:29 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "2",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "f07596f6096c4a74904969e549c30322",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Send Bearer project_id:project_key",
+    "type": "authentication_error",
+    "code": "authentication_error",
+    "request_id": "f07596f6096c4a74904969e549c30322"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1205.41,
+  "t_total_ms": 1205.64,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.89
+ },
+ "est_cost_usd": null,
+ "error": null
+}

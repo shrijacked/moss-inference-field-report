@@ -1,0 +1,61 @@
+{
+ "facts": {
+  "zephyr": {
+   "first_ask_missed": 1,
+   "first_ask_ttft_ms": 1382.87,
+   "task_status": 400,
+   "task_accepted": 0,
+   "written": 0,
+   "gate_passed": 0,
+   "answer_correct": 0,
+   "poisoned": 0
+  },
+  "halcyon": {
+   "first_ask_missed": 1,
+   "first_ask_ttft_ms": 387.21,
+   "task_status": 400,
+   "task_accepted": 0,
+   "written": 0,
+   "gate_passed": 0,
+   "answer_correct": 0,
+   "poisoned": 0
+  }
+ },
+ "rows": [
+  {
+   "case": "zephyr",
+   "step": "first_ask",
+   "output_text": "MISS",
+   "request_id": "2c799f9d37fb49f7a4ed93c4370e34eb",
+   "ttft_ms": 1382.87,
+   "log_file": "results/raw/learn/0001-zephyr-first.json"
+  },
+  {
+   "case": "zephyr",
+   "step": "task",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "6bc50fd6ac9f4217b067c72aad1a8f43",
+   "log_file": "results/raw/learn/0002-zephyr-task.json"
+  },
+  {
+   "case": "halcyon",
+   "step": "first_ask",
+   "output_text": "MISS",
+   "request_id": "d771a19035a74b82b5aebd10dc1304dd",
+   "ttft_ms": 387.21,
+   "log_file": "results/raw/learn/0003-halcyon-first.json"
+  },
+  {
+   "case": "halcyon",
+   "step": "task",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "fa10bb6056d946fcb655d70bbde99dbb",
+   "log_file": "results/raw/learn/0004-halcyon-task.json"
+  }
+ ],
+ "notes": {
+  "stopped": "moss-fast returned model_not_enabled on signup credit, so nothing was written to the index"
+ }
+}

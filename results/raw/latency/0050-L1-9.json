@@ -1,0 +1,168 @@
+{
+ "label": "L1-9",
+ "phase": "latency",
+ "ts": "2026-12-04T09:22:58.023+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"For how many hours is a Tasks Idempotency-Key valid?\", \"stream\": true}",
+  "body_bytes": 215,
+  "body_sha256": "69ae4e339fd540bf7125944a5bb1fcad5865c805acc43e029c49b378d93aa995"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:22:56 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "84",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "1b59ddc6945a4ee2a95a20e99c23a4a9",
+   "x-moss-retrieve-ms": "10.5",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399491",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_1b59ddc6945a4ee2a95a20e99c23a4a9",
+   "object": "response",
+   "created_at": 1796376177,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_1b59ddc6945a4ee2a95a20e99c23a4a9_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "I do not know how long a Tasks Idempotency-Key is valid.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 872,
+    "input_tokens": 855,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 17,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "I do not know how long a Tasks Idempotency-Key is valid.",
+ "events": [
+  {
+   "t_ms": 393.55,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 393.61,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 393.98,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 393.99,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 394.0,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 405.23,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 420.22,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 437.65,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 449.81,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 463.73,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 480.56,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 480.65,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 480.67,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 480.69,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 393.21,
+  "t_first_event_ms": 393.55,
+  "t_first_delta_ms": 394.0,
+  "t_total_ms": 482.42,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.15
+ },
+ "est_cost_usd": 0.0007435,
+ "error": null
+}

@@ -1,0 +1,16 @@
+{
+  "facts": {
+    "cancel_to_finished_s": null,
+    "time_limit_overrun_s": null,
+    "budget_probe_model_usd": null,
+    "budget_probe_total_usd": null,
+    "create_status": 400
+  },
+  "notes": {
+    "budget_probe_status": 400,
+    "budget_probe_error_code": "model_not_enabled",
+    "sources": [
+      "results/raw/claims-tasks/0017-T-CAL-01.create.json"
+    ]
+  }
+}

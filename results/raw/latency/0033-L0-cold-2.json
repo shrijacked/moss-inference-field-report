@@ -1,0 +1,164 @@
+{
+ "label": "L0-cold-2",
+ "phase": "latency",
+ "ts": "2026-12-04T09:22:35.693+00:00",
+ "request": {
+  "method": "GET",
+  "path": "/v1/models",
+  "auth_mode": "none",
+  "headers": {},
+  "body": "",
+  "body_bytes": 0,
+  "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "1601",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:22:34 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "9da196a4e1dd49a88fb97056f09c7a1b",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "object": "list",
+   "data": [
+    {
+     "id": "moss/fastlane-1",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "moss/fastlane-beta",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "openai/gpt-6-luna",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "openai/gpt-6.1-terra",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "openai/gpt-6.1-sol",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "openai/gpt-6-astra",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "anthropic/claude-haiku-5.5",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "anthropic/claude-sonnet-5.5",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "anthropic/claude-opus-5.5",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "anthropic/claude-fable-5.1",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "google/gemini-3.8-flash",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "google/gemini-3.5-flash-lite",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "google/gemini-4-argon",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "z-ai/glm-5.3",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "moonshotai/kimi-k3",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "deepseek/deepseek-v4.1-flash",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "qwen/qwen3.8-flash",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "deepseek/deepseek-v4.1-flash-1017",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "z-ai/glm-5.3-flash",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    },
+    {
+     "id": "minimax/minimax-m3.1-flash",
+     "object": "model",
+     "created": 0,
+     "owned_by": "moss"
+    }
+   ]
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1187.78,
+  "t_total_ms": 1188.13,
+  "new_connection": true,
+  "tcp_connect_ms": 14.14,
+  "tls_ms": 19.36,
+  "t_request_sent_ms": 39.59
+ },
+ "est_cost_usd": null,
+ "error": null
+}

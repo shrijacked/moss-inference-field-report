@@ -1,0 +1,33 @@
+{
+ "label": "I-TOOL-06.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:50.736+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"tools\": [{\"type\": \"moss_search\", \"indexes\": [\"fieldreport\"]}, {\"type\": \"mcp\", \"server_label\": \"moss\", \"server_url\": \"https://mcp.deepwiki.com/mcp\"}]}",
+  "body_bytes": 199,
+  "body_sha256": "222643eff9321b76a57a033614b13211b57dfc12b2ac5daea7433405d750d73c"
+ },
+ "response": {
+  "status": 0,
+  "headers": {},
+  "body": ""
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_total_ms": 0.52,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.35
+ },
+ "est_cost_usd": null,
+ "error": "ReadError: [Errno 32] Broken pipe"
+}

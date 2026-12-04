@@ -1,0 +1,192 @@
+{
+ "facts": {
+  "task_creates": 26,
+  "model_not_enabled": 11,
+  "fastlane_not_a_task_model": 1,
+  "accepted": 0
+ },
+ "rows": [
+  {
+   "model": null,
+   "status": 401,
+   "error_code": "authentication_error",
+   "request_id": "259f1303290f4fc095b06739ee53e072",
+   "log_file": "results/raw/claims-tasks/0001-T-AUTH-01.s1.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "2c531b763a7b4ccc83455ff9c93784b4",
+   "log_file": "results/raw/claims-tasks/0003-T-VAL-01.s1.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "5fcca3e598f246bfaa290f0f21976b25",
+   "log_file": "results/raw/claims-tasks/0004-T-VAL-02.s1.json"
+  },
+  {
+   "model": "moss-ultra",
+   "status": 400,
+   "error_code": "model_not_found",
+   "request_id": "d3fd4fed8725492fa2584e6b6dd06c90",
+   "log_file": "results/raw/claims-tasks/0005-T-VAL-03.s1.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "666401ad04154735af804d019704221a",
+   "log_file": "results/raw/claims-tasks/0006-T-VAL-04.s1.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "f4da1441fce046c7921640461ad6ab5f",
+   "log_file": "results/raw/claims-tasks/0007-T-VAL-05.below.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "211c0c0156044bea8459a3d4a14c1c9f",
+   "log_file": "results/raw/claims-tasks/0008-T-VAL-05.above.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "d90d80a778de4094904fc5f6ebe59811",
+   "log_file": "results/raw/claims-tasks/0009-T-VAL-06.below.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "bc2bad217d7f449d8975dda9c34e5a46",
+   "log_file": "results/raw/claims-tasks/0010-T-VAL-06.above.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "977a76e4b2df4a75935efd2a8ac8a124",
+   "log_file": "results/raw/claims-tasks/0011-T-VAL-07.s1.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "def6cc04083446ffbe735a667d687732",
+   "log_file": "results/raw/claims-tasks/0012-T-VAL-08.s1.json"
+  },
+  {
+   "model": null,
+   "status": 413,
+   "error_code": "invalid_request_error",
+   "request_id": "3b6f080b02794c84bb5824409111deac",
+   "log_file": "results/raw/claims-tasks/0013-T-VAL-09.s1.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "d1f37b9775fe47299c33e59e866b21bb",
+   "log_file": "results/raw/claims-tasks/0014-T-VAL-10.ftp-url.json"
+  },
+  {
+   "model": null,
+   "status": 400,
+   "error_code": "invalid_request_error",
+   "request_id": "dee32f99d24e497cadf33eada6f3a91c",
+   "log_file": "results/raw/claims-tasks/0015-T-VAL-10.bad-effort.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "0b6b0da1c2264dacb081772a842adb81",
+   "log_file": "results/raw/claims-tasks/0017-T-CAL-01.create.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "4661dc346be3467a95deb53c03944403",
+   "log_file": "results/raw/claims-tasks/0018-T-LIFE-01.create.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "06ecf41e42944d818e3cbdc80658efb0",
+   "log_file": "results/raw/claims-tasks/0019-T-LIFE-01.reused-key.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "d0309a3d3e7941b78772744f2de8c5d7",
+   "log_file": "results/raw/claims-tasks/0020-T-TIME-01.create.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "ac1ff0fa3adf423fbe7e0bd494aeb5e5",
+   "log_file": "results/raw/claims-tasks/0021-T-BUDGET-01.create.json"
+  },
+  {
+   "model": "moss/fastlane-1",
+   "status": 400,
+   "error_code": "model_not_found",
+   "request_id": "2d0d563a87a94e30b7a08edceac97d39",
+   "log_file": "results/raw/gym/0001-g1-moss_fastlane-1-create.json"
+  },
+  {
+   "model": "moss-fast-beta",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "3bac195302a440659442fe4109bb1983",
+   "log_file": "results/raw/gym/0002-probe-0.json"
+  },
+  {
+   "model": "moss-balanced-handoff",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "12dfa30fce7348e5a3eb12742628f658",
+   "log_file": "results/raw/gym/0003-probe-1.json"
+  },
+  {
+   "model": "openai/gpt-6-luna",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "89ee646098c64207833c908d47ce7f3c",
+   "log_file": "results/raw/gym/0004-probe-2.json"
+  },
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "7433e0e93cf1411091e7b9a389c6cf3a",
+   "log_file": "results/raw/gym/0005-probe-3.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "6bc50fd6ac9f4217b067c72aad1a8f43",
+   "log_file": "results/raw/learn/0002-zephyr-task.json"
+  },
+  {
+   "model": "moss-fast",
+   "status": 400,
+   "error_code": "model_not_enabled",
+   "request_id": "fa10bb6056d946fcb655d70bbde99dbb",
+   "log_file": "results/raw/learn/0004-halcyon-task.json"
+  }
+ ]
+}

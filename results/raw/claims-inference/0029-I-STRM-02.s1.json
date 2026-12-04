@@ -1,0 +1,171 @@
+{
+ "label": "I-STRM-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:40.682+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"stream\": true, \"input\": \"Write a 300 word essay about rivers.\", \"max_output_tokens\": 16}",
+  "body_bytes": 118,
+  "body_sha256": "9d186b7e8fc67f3ca660a6fa6a42e18e0f478bc439e57b9fc3274b8d0c7312d6"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:17:39 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gad0514",
+   "x-moss-request-id": "a453edbfa5cd4e399057e6441f5f28c6",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399902",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_a453edbfa5cd4e399057e6441f5f28c6",
+   "object": "response",
+   "created_at": 1796375860,
+   "status": "incomplete",
+   "error": null,
+   "incomplete_details": {
+    "reason": "max_output_tokens"
+   },
+   "model": "moss/fastlane-1",
+   "instructions": null,
+   "max_output_tokens": 16,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_a453edbfa5cd4e399057e6441f5f28c6_0",
+     "type": "message",
+     "status": "incomplete",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Rivers are the lifeblood of our planet, serving as dynamic arteries that connect",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 113,
+    "input_tokens": 97,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 16,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "Rivers are the lifeblood of our planet, serving as dynamic arteries that connect",
+ "events": [
+  {
+   "t_ms": 470.14,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 470.21,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 470.41,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 470.42,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 470.43,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 478.2,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 492.78,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 508.14,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 522.48,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 614.95,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 615.07,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 615.14,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 615.16,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 615.17,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 615.19,
+   "type": "response.incomplete"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 469.76,
+  "t_first_event_ms": 470.14,
+  "t_first_delta_ms": 470.43,
+  "t_total_ms": 615.55,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.97
+ },
+ "est_cost_usd": 0.00055225,
+ "error": null
+}

@@ -1,0 +1,156 @@
+{
+ "label": "L1-20",
+ "phase": "latency",
+ "ts": "2026-12-04T09:23:11.510+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"Which HTTP status does Moss Inference return for a request body over 4 MB?\", \"stream\": true}",
+  "body_bytes": 237,
+  "body_sha256": "5ba005fae2401a592d7093a934fc8ff97de8b4e4bad3ce9ccdba9ea5ff746cc9"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:23:10 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "67",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "427d880be1c94f0389c290f2383f4db5",
+   "x-moss-retrieve-ms": "11.6",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399533",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_427d880be1c94f0389c290f2383f4db5",
+   "object": "response",
+   "created_at": 1796376191,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_427d880be1c94f0389c290f2383f4db5_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "I do not know.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 940,
+    "input_tokens": 934,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 6,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "I do not know.",
+ "events": [
+  {
+   "t_ms": 477.06,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 477.11,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 477.23,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 477.24,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 477.25,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 484.87,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 500.43,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 605.43,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 605.51,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 605.53,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 605.56,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 476.81,
+  "t_first_event_ms": 477.06,
+  "t_first_delta_ms": 477.25,
+  "t_total_ms": 606.13,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.97
+ },
+ "est_cost_usd": 0.00056096,
+ "error": null
+}

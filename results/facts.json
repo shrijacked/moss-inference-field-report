@@ -1,0 +1,338 @@
+{
+ "cache": {
+  "c1": {
+   "hit_ttft_ms": {
+    "max": 391.9,
+    "min": 313.2,
+    "n": 10,
+    "p50": 362.7,
+    "p90": 382.4,
+    "p95": 391.9
+   },
+   "miss_ttft_ms": {
+    "max": 1269.2,
+    "min": 376.6,
+    "n": 10,
+    "p50": 392.3,
+    "p90": 890.9,
+    "p95": 1269.2
+   },
+   "second_call_hits": 10
+  },
+  "c2": {
+   "hit_a": 0,
+   "hit_b": 1,
+   "hit_c": 0,
+   "hit_d": 1,
+   "hit_e": 1,
+   "hit_f": 0
+  },
+  "c3": {
+   "build_seconds": 6.69,
+   "cache_off_fresh": 1,
+   "first_fresh_s": 32.59,
+   "restored_0340": 1,
+   "second_before_hit": 1,
+   "stale_answers": 6,
+   "stale_hits": 6
+  },
+  "c4": {
+   "add_docs_seconds": 4.51,
+   "first_fresh_seconds": 61.3,
+   "polls": 25
+  }
+ },
+ "claims": {
+  "inference": {
+   "claim": {
+    "DEVIATES": 3,
+    "HOLDS": 40,
+    "total": 43
+   },
+   "probe": {
+    "DEVIATES": 1,
+    "HOLDS": 1,
+    "OBSERVED": 2,
+    "total": 4
+   }
+  },
+  "tasks": {
+   "claim": {
+    "DEVIATES": 3,
+    "HOLDS": 12,
+    "total": 15
+   },
+   "probe": {
+    "DEVIATES": 1,
+    "OBSERVED": 1,
+    "total": 2
+   }
+  }
+ },
+ "grounding": {
+  "retrieve_ms": {
+   "max": 12.3,
+   "n": 19,
+   "p50": 10.2
+  },
+  "with_index": {
+   "answerable_correct": 8,
+   "answerable_total": 12,
+   "canary_correct": 3,
+   "unanswerable_abstained": 4
+  },
+  "without_index": {
+   "answerable_correct": 0,
+   "answerable_total": 12,
+   "canary_correct": 0,
+   "unanswerable_abstained": 4
+  }
+ },
+ "gym": {
+  "accepted": 0,
+  "fastlane_not_a_task_model": 1,
+  "model_not_enabled": 11,
+  "task_creates": 26
+ },
+ "index_build": {
+  "build_seconds": 13.06,
+  "canaries": 3,
+  "chunks": 189,
+  "pages": 19,
+  "total_chars": 143977
+ },
+ "latency": {
+  "L0": {
+   "cold_headers_ms": {
+    "max": 1223.1,
+    "min": 348.0,
+    "n": 10,
+    "p50": 352.8,
+    "p90": 1200.2,
+    "p95": 1223.1
+   },
+   "cold_tcp_ms": {
+    "max": 18.6,
+    "min": 12.9,
+    "n": 10,
+    "p50": 15.7,
+    "p90": 17.8,
+    "p95": 18.6
+   },
+   "cold_tls_ms": {
+    "max": 21.9,
+    "min": 16.8,
+    "n": 10,
+    "p50": 19.4,
+    "p90": 21.6,
+    "p95": 21.9
+   },
+   "warm_headers_ms": {
+    "max": 1199.4,
+    "min": 302.8,
+    "n": 29,
+    "p50": 337.6,
+    "p90": 1184.9,
+    "p95": 1193.3
+   }
+  },
+  "L1": {
+   "failed": 0,
+   "headers_ms": {
+    "max": 502.2,
+    "min": 375.5,
+    "n": 59,
+    "p50": 413.1,
+    "p90": 470.2,
+    "p95": 491.7
+   },
+   "rate_limited": 0,
+   "retrieve_ms": {
+    "max": 27.5,
+    "min": 9.1,
+    "n": 59,
+    "p50": 10.2,
+    "p90": 12.0,
+    "p95": 14.1
+   },
+   "total_ms": {
+    "max": 689.1,
+    "min": 442.7,
+    "n": 59,
+    "p50": 506.6,
+    "p90": 593.1,
+    "p95": 614.4
+   },
+   "ttft_ms": {
+    "max": 502.5,
+    "min": 376.2,
+    "n": 59,
+    "p50": 413.7,
+    "p90": 471.9,
+    "p95": 494.1
+   },
+   "upstream_ms": {
+    "max": 106.0,
+    "min": 63.0,
+    "n": 59,
+    "p50": 72.0,
+    "p90": 85.0,
+    "p95": 102.0
+   }
+  },
+  "L2": {
+   "failed": 0,
+   "headers_ms": {
+    "max": 453.1,
+    "min": 356.5,
+    "n": 59,
+    "p50": 367.5,
+    "p90": 416.1,
+    "p95": 428.1
+   },
+   "rate_limited": 0,
+   "total_ms": {
+    "max": 612.9,
+    "min": 431.3,
+    "n": 59,
+    "p50": 487.0,
+    "p90": 579.5,
+    "p95": 583.4
+   },
+   "ttft_ms": {
+    "max": 453.5,
+    "min": 356.8,
+    "n": 59,
+    "p50": 368.4,
+    "p90": 416.3,
+    "p95": 428.5
+   }
+  },
+  "L3": {
+   "gap_120s": {
+    "new_connections": 2,
+    "ttft_ms": {
+     "max": 1727.7,
+     "min": 394.3,
+     "n": 4,
+     "p50": 649.2,
+     "p90": 1727.7,
+     "p95": 1727.7
+    }
+   },
+   "gap_30s": {
+    "new_connections": 0,
+    "ttft_ms": {
+     "max": 435.1,
+     "min": 379.8,
+     "n": 5,
+     "p50": 386.7,
+     "p90": 435.1,
+     "p95": 435.1
+    }
+   }
+  },
+  "L4": {
+   "tcp_ms": {
+    "max": 73.4,
+    "min": 12.1,
+    "n": 15,
+    "p50": 16.6,
+    "p90": 22.8,
+    "p95": 73.4
+   },
+   "tls_ms": {
+    "max": 104.8,
+    "min": 17.3,
+    "n": 15,
+    "p50": 20.5,
+    "p90": 98.8,
+    "p95": 104.8
+   },
+   "ttft_ms": {
+    "max": 1398.2,
+    "min": 414.7,
+    "n": 15,
+    "p50": 1280.4,
+    "p90": 1388.1,
+    "p95": 1398.2
+   }
+  },
+  "L5": {
+   "total_ms": {
+    "max": 1347.8,
+    "min": 459.2,
+    "n": 30,
+    "p50": 506.7,
+    "p90": 557.3,
+    "p95": 581.8
+   }
+  },
+  "context": {
+   "client": "httpx",
+   "finished_at": "2026-12-04T10:08:15Z",
+   "http_version": "HTTP/1.1",
+   "location_note": "India, residential or campus network, city not confirmed",
+   "started_at": "2026-12-04T09:21:57Z"
+  },
+  "derived": {
+   "L1_ttft_minus_floor_p50": 76.1,
+   "floor_ms": 337.6,
+   "gap_120s_ratio": 1.569,
+   "grounding_cost_ms_p50": 45.3
+  }
+ },
+ "learn": {
+  "halcyon": {
+   "answer_correct": 0,
+   "first_ask_missed": 1,
+   "first_ask_ttft_ms": 387.21,
+   "gate_passed": 0,
+   "poisoned": 0,
+   "task_accepted": 0,
+   "task_status": 400,
+   "written": 0
+  },
+  "zephyr": {
+   "answer_correct": 0,
+   "first_ask_missed": 1,
+   "first_ask_ttft_ms": 1382.87,
+   "gate_passed": 0,
+   "poisoned": 0,
+   "task_accepted": 0,
+   "task_status": 400,
+   "written": 0
+  }
+ },
+ "portal_start": {
+  "start_balance_usd": 10.0
+ },
+ "predictions": {
+  "brier": 0.2304,
+  "right_side": 8,
+  "scored": 11
+ },
+ "spend": {
+  "by_phase": {
+   "cache": 0.046759,
+   "claims-inference": 0.026092,
+   "claims-tasks": 0.0,
+   "extras": 0.0,
+   "grounding": 0.024362,
+   "gym": 0.0,
+   "latency": 0.111738,
+   "learn": 0.001312,
+   "smoke": 0.000527
+  },
+  "calls": 487,
+  "tasks": 0,
+  "total_usd": 0.21079
+ },
+ "tasks_extra": {
+  "budget_probe_model_usd": null,
+  "budget_probe_total_usd": null,
+  "cancel_to_finished_s": null,
+  "create_status": 400,
+  "time_limit_overrun_s": null
+ }
+}

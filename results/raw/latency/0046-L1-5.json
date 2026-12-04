@@ -1,0 +1,164 @@
+{
+ "label": "L1-5",
+ "phase": "latency",
+ "ts": "2026-12-04T09:22:53.159+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"For how many days are the files of a finished Moss task kept?\", \"stream\": true}",
+  "body_bytes": 224,
+  "body_sha256": "62c3dba68cfd6fd915e260bbddb5e224926036e599d189a5dc0189da5345bb3d"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:22:52 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "82",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "4790fb2c25974e89a421f444944c1442",
+   "x-moss-retrieve-ms": "9.8",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399462",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_4790fb2c25974e89a421f444944c1442",
+   "object": "response",
+   "created_at": 1796376172,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_4790fb2c25974e89a421f444944c1442_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "Files of a finished Moss task are kept for 7 days.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 837,
+    "input_tokens": 823,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 14,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "Files of a finished Moss task are kept for 7 days.",
+ "events": [
+  {
+   "t_ms": 435.53,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 435.56,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 435.62,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 435.63,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 435.64,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 448.18,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 462.61,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 477.44,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 576.54,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 576.62,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 576.63,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 576.64,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 576.64,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 435.4,
+  "t_first_event_ms": 435.53,
+  "t_first_delta_ms": 435.64,
+  "t_total_ms": 576.82,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.64
+ },
+ "est_cost_usd": 0.00073025,
+ "error": null
+}

@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-04.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:34.389+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"previous_response_id\": \"resp_123\"}",
+  "body_bytes": 84,
+  "body_sha256": "fe601421aebf15fd21f0676febe1cdc6eea4f516811f7b7c4cc8acadf8f230c1"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "210",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:33 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "3",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "d0f9bc75147b46e1b7745f5a92e2303d",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "previous_response_id is not supported. Send the whole conversation in input.",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "d0f9bc75147b46e1b7745f5a92e2303d"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 403.33,
+  "t_total_ms": 403.67,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.73
+ },
+ "est_cost_usd": null,
+ "error": null
+}

@@ -1,0 +1,124 @@
+{
+ "label": "I-TOOL-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:19:26.652+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 128, \"input\": \"Extract the city and the country: 'I flew to Lyon, France last week.'\", \"text\": {\"format\": {\"type\": \"json_schema\", \"name\": \"place\", \"strict\": true, \"schema\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}, \"country\": {\"type\": \"string\"}}, \"required\": [\"city\", \"country\"], \"additionalProperties\": false}}}}",
+  "body_bytes": 383,
+  "body_sha256": "c3a4336a9303202da5ff615fdca5e4f6095f6f4785ee18b6d4a7e2ba5b3ed604"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "1056",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:19:26 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "197ba82da9544a9bbc7d22463e8f8bab",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399893",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_197ba82da9544a9bbc7d22463e8f8bab",
+   "object": "response",
+   "created_at": 1796375966,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": null,
+   "max_output_tokens": 128,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "json_schema",
+     "name": "place",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       },
+       "country": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city",
+       "country"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_197ba82da9544a9bbc7d22463e8f8bab_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "{\n  \"city\": \"Lyon\",\n  \"country\": \"France\"\n}",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 10,
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "{\n  \"city\": \"Lyon\",\n  \"country\": \"France\"\n}",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 306.84,
+  "t_total_ms": 307.68,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.62
+ },
+ "est_cost_usd": 0.0,
+ "error": null
+}

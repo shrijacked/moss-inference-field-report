@@ -1,0 +1,52 @@
+{
+ "label": "I-ERR-01.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:49.960+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/does-not-exist\", \"input\": \"Say ok.\"}",
+  "body_bytes": 52,
+  "body_sha256": "7e890ee654598183dc5011fb604fba7698793edc49f9cf4b80686c888b47b3b1"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "255",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:49 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "3",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "b71e191580ce4857a65461d4ef5e28cc",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Unknown model moss/does-not-exist. Send model moss/fastlane-1, or a vendor model name with your own key in X-Moss-Provider-Key.",
+    "type": "invalid_request_error",
+    "code": "model_not_found",
+    "request_id": "b71e191580ce4857a65461d4ef5e28cc"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 322.17,
+  "t_total_ms": 322.97,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.88
+ },
+ "est_cost_usd": null,
+ "error": null
+}

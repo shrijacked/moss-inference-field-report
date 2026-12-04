@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-11.truncation",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:37.333+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"truncation\": \"auto\"}",
+  "body_bytes": 70,
+  "body_sha256": "8057e4c657d1e3aa52c06a26a2e0a9373a8be31382c1b7e16be1e79665cdba23"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "170",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:36 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "1",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "6b889a0c2f1049c49fb19fc45f1095db",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "truncation \"auto\" is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "6b889a0c2f1049c49fb19fc45f1095db"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 315.89,
+  "t_total_ms": 316.14,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.04
+ },
+ "est_cost_usd": null,
+ "error": null
+}

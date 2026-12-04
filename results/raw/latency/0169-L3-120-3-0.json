@@ -1,0 +1,35 @@
+{
+ "label": "L3-120-3-0",
+ "phase": "latency",
+ "ts": "2026-12-04T10:05:09.091+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"How many indexes can one Moss Inference request search at most?\", \"stream\": true}",
+  "body_bytes": 226,
+  "body_sha256": "9cc30502dcdccb000882b52210cdc37bfd09fedd2cf59746a97ca3800d941a17"
+ },
+ "response": {
+  "status": 0,
+  "headers": {},
+  "body": ""
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_total_ms": 68262.69,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 5.42
+ },
+ "est_cost_usd": null,
+ "error": "RemoteProtocolError: Server disconnected without sending a response."
+}

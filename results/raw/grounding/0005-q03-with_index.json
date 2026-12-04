@@ -1,0 +1,109 @@
+{
+ "label": "q03-with_index",
+ "phase": "grounding",
+ "ts": "2026-12-04T09:20:43.665+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 64, \"instructions\": \"Answer in one short sentence. If you do not know, say that you do not know.\", \"input\": \"How many tokens is the context window of moss/fastlane-1?\"}",
+  "body_bytes": 218,
+  "body_sha256": "b079cf84871c9862013a23887c7c3a03f80b667e5ba0cefe3461ae338e0f40dd"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "943",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:20:42 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "179",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "a067f39cac6f4bab82b4fc7a0e3d2be4",
+   "x-moss-retrieve-ms": "11.3",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399522",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_a067f39cac6f4bab82b4fc7a0e3d2be4",
+   "object": "response",
+   "created_at": 1796376043,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence. If you do not know, say that you do not know.",
+   "max_output_tokens": 64,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_a067f39cac6f4bab82b4fc7a0e3d2be4_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The context window of moss/fastlane-1 is 262,144 tokens.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 760,
+    "input_tokens": 739,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 21,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The context window of moss/fastlane-1 is 262,144 tokens.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1389.18,
+  "t_total_ms": 1390.18,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.12
+ },
+ "est_cost_usd": 0.0007215,
+ "error": null
+}

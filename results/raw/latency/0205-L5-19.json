@@ -1,0 +1,109 @@
+{
+ "label": "L5-19",
+ "phase": "latency",
+ "ts": "2026-12-04T10:08:02.962+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"What is the sustained requests-per-minute limit of moss/fastlane-1?\"}",
+  "body_bytes": 214,
+  "body_sha256": "ff4b6011b2c0b8f827eae4006618db90912d7501730e0ef61a29b8fefb4d3ad1"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "944",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:08:02 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "187",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "2aacf0efd6384f9e8d4c907ea7f465e7",
+   "x-moss-retrieve-ms": "12.4",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399565",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_2aacf0efd6384f9e8d4c907ea7f465e7",
+   "object": "response",
+   "created_at": 1796378882,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_2aacf0efd6384f9e8d4c907ea7f465e7_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The sustained requests-per-minute limit for `moss/fastlane-1` is 120.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 965,
+    "input_tokens": 943,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 22,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The sustained requests-per-minute limit for `moss/fastlane-1` is 120.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 510.5,
+  "t_total_ms": 510.83,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.72
+ },
+ "est_cost_usd": 0.00059121,
+ "error": null
+}

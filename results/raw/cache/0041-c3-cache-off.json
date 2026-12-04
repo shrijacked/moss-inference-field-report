@@ -1,0 +1,109 @@
+{
+ "label": "c3-cache-off",
+ "phase": "cache",
+ "ts": "2026-12-04T10:10:27.831+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"When is the Zephyr-9 gateway maintenance window?\"}",
+  "body_bytes": 195,
+  "body_sha256": "a31a8ff6b2cbed96560ef06a1ca7f396bd296f71b3bf0dce7e9a45f13ede29c9"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "944",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:10:26 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "188",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "b175070fefd5423bbb4abf545b21ef2d",
+   "x-moss-retrieve-ms": "10.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399476",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_b175070fefd5423bbb4abf545b21ef2d",
+   "object": "response",
+   "created_at": 1796379027,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_b175070fefd5423bbb4abf545b21ef2d_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The Zephyr-9 gateway maintenance window is every Thursday at 04:15 UTC.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 802,
+    "input_tokens": 780,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 22,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The Zephyr-9 gateway maintenance window is every Thursday at 04:15 UTC.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 577.21,
+  "t_total_ms": 577.67,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.43
+ },
+ "est_cost_usd": 0.0007335,
+ "error": null
+}

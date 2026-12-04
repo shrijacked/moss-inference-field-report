@@ -1,0 +1,33 @@
+{
+ "label": "I-TOOL-01.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:50.723+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 128, \"input\": \"What is the weather in Oslo right now?\", \"tool_choice\": \"required\", \"tools\": [{\"type\": \"function\", \"name\": \"get_weather\", \"description\": \"Get the current weather for a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"], \"additionalProperties\": false}}]}",
+  "body_bytes": 373,
+  "body_sha256": "09b97690dc79fcd371fcb9ec2726ec780ea3925f14d1c19f430877501ed9d56b"
+ },
+ "response": {
+  "status": 0,
+  "headers": {},
+  "body": ""
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_total_ms": 0.69,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.42
+ },
+ "est_cost_usd": null,
+ "error": "ReadError: [Errno 32] Broken pipe"
+}

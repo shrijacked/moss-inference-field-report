@@ -1,0 +1,58 @@
+{
+ "label": "I-RESP-15.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:39.637+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 32, \"input\": [{\"role\": \"user\", \"content\": [{\"type\": \"input_text\", \"text\": \"What color is this image? One word.\"}, {\"type\": \"input_image\", \"image_url\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\"}]}]}",
+  "body_bytes": 326,
+  "body_sha256": "a8bf6508484841aeff65b15ebf1d97b9141856a1cee4bf38287d0bdfd7c042fd"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "201",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:38 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "4f6d384ca0ea46b48c21b9352cf28b7c",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399853",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "At most 0 image(s) may be provided in one prompt. (parameter=image)",
+    "type": "invalid_request_error",
+    "code": "invalid_request_error",
+    "request_id": "4f6d384ca0ea46b48c21b9352cf28b7c"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 354.37,
+  "t_total_ms": 354.78,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.73
+ },
+ "est_cost_usd": null,
+ "error": null
+}

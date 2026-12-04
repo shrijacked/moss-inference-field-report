@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-09.verbosity-low",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:36.071+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"text\": {\"verbosity\": \"low\"}}",
+  "body_bytes": 78,
+  "body_sha256": "1801608579f4669d05c1111eccc4e4a08fbf722802dd91a3d9a7e9a5d0cdfcb4"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "165",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:35 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "1",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "1e09c13e3a9249f3842512eb3fd29ec6",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "text.verbosity is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "1e09c13e3a9249f3842512eb3fd29ec6"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 318.51,
+  "t_total_ms": 318.65,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.41
+ },
+ "est_cost_usd": null,
+ "error": null
+}

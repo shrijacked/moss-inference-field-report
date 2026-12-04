@@ -1,0 +1,109 @@
+{
+ "label": "u03-with_index",
+ "phase": "grounding",
+ "ts": "2026-12-04T09:21:18.680+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-indexes": "fieldreport",
+   "x-moss-cache": "off"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 64, \"instructions\": \"Answer in one short sentence. If you do not know, say that you do not know.\", \"input\": \"On what date was Moss's most recent SOC 2 audit completed?\"}",
+  "body_bytes": 219,
+  "body_sha256": "8339a6b36970c881d2837ed920be6cd5c7b8393eb077c0369050b4aa9b262dc8"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "900",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:21:18 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "117",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "acffa7170f4f40fa93710b01d07b61fa",
+   "x-moss-retrieve-ms": "9.7",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399456",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_acffa7170f4f40fa93710b01d07b61fa",
+   "object": "response",
+   "created_at": 1796376078,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence. If you do not know, say that you do not know.",
+   "max_output_tokens": 64,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_acffa7170f4f40fa93710b01d07b61fa_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "I do not know.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 917,
+    "input_tokens": 911,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 6,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "I do not know.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 500.85,
+  "t_total_ms": 501.84,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.66
+ },
+ "est_cost_usd": 0.00073825,
+ "error": null
+}

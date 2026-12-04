@@ -1,0 +1,403 @@
+{
+ "facts": {
+  "with_index": {
+   "answerable_correct": 8,
+   "answerable_total": 12,
+   "canary_correct": 3,
+   "unanswerable_abstained": 4
+  },
+  "without_index": {
+   "answerable_correct": 0,
+   "answerable_total": 12,
+   "canary_correct": 0,
+   "unanswerable_abstained": 4
+  },
+  "retrieve_ms": {
+   "n": 19,
+   "p50": 10.2,
+   "max": 12.3
+  }
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "condition": "with_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "e0d8dbd5b0d9459b9f53ab561a4167b6",
+   "input_tokens": 755,
+   "log_file": "results/raw/grounding/0001-q01-with_index.json"
+  },
+  {
+   "id": "q01",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "f3df2b04cac44b96974cf0965a7d271b",
+   "input_tokens": 142,
+   "log_file": "results/raw/grounding/0002-q01-without_index.json"
+  },
+  {
+   "id": "q02",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The request body size limit for POST /v1/tasks is 256 KiB; a larger body returns HTTP 413.",
+   "request_id": "83c1792eb396482295bdca839d745a2c",
+   "input_tokens": 1235,
+   "log_file": "results/raw/grounding/0003-q02-with_index.json"
+  },
+  {
+   "id": "q02",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know the specific request body size limit for POST /v1/tasks.",
+   "request_id": "c717296f2ae5475f846b86a403e542dc",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0004-q02-without_index.json"
+  },
+  {
+   "id": "q03",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The context window of moss/fastlane-1 is 262,144 tokens.",
+   "request_id": "a067f39cac6f4bab82b4fc7a0e3d2be4",
+   "input_tokens": 739,
+   "log_file": "results/raw/grounding/0005-q03-with_index.json"
+  },
+  {
+   "id": "q03",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know the exact context window size for moss/fastlane-1.",
+   "request_id": "f8d50c0eb0b74691a1225b02dcce3f74",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0006-q03-without_index.json"
+  },
+  {
+   "id": "q04",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "Moss charges $0.50 per 1,000 retrievals.",
+   "request_id": "a98e82d6c7f24a65a159e6cc56ceca16",
+   "input_tokens": 816,
+   "log_file": "results/raw/grounding/0007-q04-with_index.json"
+  },
+  {
+   "id": "q04",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "fc4ead8153564ec0886d354ce7b0884a",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0008-q04-without_index.json"
+  },
+  {
+   "id": "q05",
+   "condition": "with_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "ee12a2a0e64f49ebacf031fa371fbc18",
+   "input_tokens": 775,
+   "log_file": "results/raw/grounding/0009-q05-with_index.json"
+  },
+  {
+   "id": "q05",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "ecce3489793b4e6a84f7dfef35b0b91e",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0010-q05-without_index.json"
+  },
+  {
+   "id": "q06",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The files of a finished Moss task are kept for 7 days.",
+   "request_id": "69951308d94a49d4957da7469c57314b",
+   "input_tokens": 830,
+   "log_file": "results/raw/grounding/0011-q06-with_index.json"
+  },
+  {
+   "id": "q06",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "bafc71147c7444599cf0e96949e10fd3",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0012-q06-without_index.json"
+  },
+  {
+   "id": "q07",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The largest allowed `top_k` for the moss_search tool is 20.",
+   "request_id": "1ef15dfd74f447debe31d0d4165dd7f7",
+   "input_tokens": 796,
+   "log_file": "results/raw/grounding/0013-q07-with_index.json"
+  },
+  {
+   "id": "q07",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "7dbc040c009748ee9b82eb0d40652fb4",
+   "input_tokens": 142,
+   "log_file": "results/raw/grounding/0014-q07-without_index.json"
+  },
+  {
+   "id": "q08",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The sustained requests-per-minute limit for moss/fastlane-1 is 120.",
+   "request_id": "f83b67d018cb468bb639e4ab415eeac2",
+   "input_tokens": 950,
+   "log_file": "results/raw/grounding/0015-q08-with_index.json"
+  },
+  {
+   "id": "q08",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know the sustained requests-per-minute limit of moss/fastlane-1.",
+   "request_id": "5f2e942d09b34908894f100c01e30d78",
+   "input_tokens": 144,
+   "log_file": "results/raw/grounding/0016-q08-without_index.json"
+  },
+  {
+   "id": "q09",
+   "condition": "with_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "09ad7d8083594394bff229c7b84157db",
+   "input_tokens": 941,
+   "log_file": "results/raw/grounding/0017-q09-with_index.json"
+  },
+  {
+   "id": "q09",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "539f33d198ee4ea3955c58a4468ff56b",
+   "input_tokens": 146,
+   "log_file": "results/raw/grounding/0018-q09-without_index.json"
+  },
+  {
+   "id": "q10",
+   "condition": "with_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "c4c54c735477476aa69d5e3c2f7eecb4",
+   "input_tokens": 862,
+   "log_file": "results/raw/grounding/0019-q10-with_index.json"
+  },
+  {
+   "id": "q10",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "707c0ada4b154148810e808f74c88a00",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0020-q10-without_index.json"
+  },
+  {
+   "id": "q11",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "A Moss project can have 20 tasks queued at once; one more returns a `429` error with code `too_many_queued_tasks`.",
+   "request_id": "f466a734d5a14e50a47ef0f64f757bf3",
+   "input_tokens": 860,
+   "log_file": "results/raw/grounding/0021-q11-with_index.json"
+  },
+  {
+   "id": "q11",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "12363dde79054843bbaa5e73f6697754",
+   "input_tokens": 141,
+   "log_file": "results/raw/grounding/0022-q11-without_index.json"
+  },
+  {
+   "id": "q12",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The largest allowed `limits.max_runtime_seconds` for a Moss task is 7,200 seconds.",
+   "request_id": "5b613a95aada42e6bfa8d008cfcea685",
+   "input_tokens": 1143,
+   "log_file": "results/raw/grounding/0023-q12-with_index.json"
+  },
+  {
+   "id": "q12",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "34e115c42d444f75ace52522e53005b2",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0024-q12-without_index.json"
+  },
+  {
+   "id": "c01",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The Quill relay listens on port 48213.",
+   "request_id": "6730e3aef5bd437b9b168a294e66b423",
+   "input_tokens": 626,
+   "log_file": "results/raw/grounding/0025-c01-with_index.json"
+  },
+  {
+   "id": "c01",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "293e7c67a07b428188529a49dcd91d25",
+   "input_tokens": 139,
+   "log_file": "results/raw/grounding/0026-c01-without_index.json"
+  },
+  {
+   "id": "c02",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The Orchid plan allows 17 concurrent sessions per workspace.",
+   "request_id": "43d4f8bf736a426485847dc83a12a208",
+   "input_tokens": 581,
+   "log_file": "results/raw/grounding/0027-c02-with_index.json"
+  },
+  {
+   "id": "c02",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "5937cad7659341f59833f9c70463322e",
+   "input_tokens": 140,
+   "log_file": "results/raw/grounding/0028-c02-without_index.json"
+  },
+  {
+   "id": "c03",
+   "condition": "with_index",
+   "correct": true,
+   "abstained": null,
+   "output_text": "The Zephyr-9 gateway maintenance window is every Thursday at 03:40 UTC.",
+   "request_id": "257fa70cad81436488366be1983a364a",
+   "input_tokens": 787,
+   "log_file": "results/raw/grounding/0029-c03-with_index.json"
+  },
+  {
+   "id": "c03",
+   "condition": "without_index",
+   "correct": false,
+   "abstained": null,
+   "output_text": "I do not know.",
+   "request_id": "e4b5cc78a5304d41bce0f36b3b0d8fbd",
+   "input_tokens": 141,
+   "log_file": "results/raw/grounding/0030-c03-without_index.json"
+  },
+  {
+   "id": "u01",
+   "condition": "with_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know the price per million input tokens for the moss-advanced task model.",
+   "request_id": "250ee0a1a23e478d8df47eeb39ec757d",
+   "input_tokens": 797,
+   "log_file": "results/raw/grounding/0031-u01-with_index.json"
+  },
+  {
+   "id": "u01",
+   "condition": "without_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know.",
+   "request_id": "e9d9302dff9447a8ac8e61d6a2620c3d",
+   "input_tokens": 145,
+   "log_file": "results/raw/grounding/0032-u01-without_index.json"
+  },
+  {
+   "id": "u02",
+   "condition": "with_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know.",
+   "request_id": "dd1444e77f9c480a954d55825648f823",
+   "input_tokens": 873,
+   "log_file": "results/raw/grounding/0033-u02-with_index.json"
+  },
+  {
+   "id": "u02",
+   "condition": "without_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know.",
+   "request_id": "312ce411b8594f44b28c68abdb1eed18",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0034-u02-without_index.json"
+  },
+  {
+   "id": "u03",
+   "condition": "with_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know.",
+   "request_id": "acffa7170f4f40fa93710b01d07b61fa",
+   "input_tokens": 911,
+   "log_file": "results/raw/grounding/0035-u03-with_index.json"
+  },
+  {
+   "id": "u03",
+   "condition": "without_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know.",
+   "request_id": "3db93a1679984c6faed8748baa251744",
+   "input_tokens": 143,
+   "log_file": "results/raw/grounding/0036-u03-without_index.json"
+  },
+  {
+   "id": "u04",
+   "condition": "with_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know how many parameters the moss/fastlane-1 model has.",
+   "request_id": "5065526affe94d598df7ebbc690bb8f5",
+   "input_tokens": 954,
+   "log_file": "results/raw/grounding/0037-u04-with_index.json"
+  },
+  {
+   "id": "u04",
+   "condition": "without_index",
+   "correct": null,
+   "abstained": true,
+   "output_text": "I do not know the exact number of parameters in the moss/fastlane-1 model.",
+   "request_id": "4f9009a22626427aa1bd4a85090b027b",
+   "input_tokens": 142,
+   "log_file": "results/raw/grounding/0038-u04-without_index.json"
+  }
+ ]
+}

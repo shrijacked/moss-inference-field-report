@@ -1,0 +1,51 @@
+{
+ "label": "I-AUTH-02.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:29.265+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "bad_key",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:bad_key>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": \"Say ok.\", \"max_output_tokens\": 16}",
+  "body_bytes": 73,
+  "body_sha256": "9f2e15ac649df0839c5c06d1281d2e2caf24f1e2a33caba040f974be96022447"
+ },
+ "response": {
+  "status": 401,
+  "headers": {
+   "content-length": "169",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:28 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gad0514",
+   "x-moss-request-id": "e185f3cdb6694dadb91ceb7a17be68b2",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "The project credentials were rejected",
+    "type": "authentication_error",
+    "code": "authentication_error",
+    "request_id": "e185f3cdb6694dadb91ceb7a17be68b2"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1299.03,
+  "t_total_ms": 1299.3,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.9
+ },
+ "est_cost_usd": null,
+ "error": null
+}

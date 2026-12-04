@@ -1,0 +1,51 @@
+{
+ "label": "probe-1",
+ "phase": "gym",
+ "ts": "2026-12-04T10:18:06.499+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-probe-model-1"
+  },
+  "body": "{\"goal\": \"Open the start URL and reply with the single word: ok\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g1-static.html\"}, \"model\": \"moss-balanced-handoff\", \"limits\": {\"max_runtime_seconds\": 60, \"max_cost_usd\": 0.05}}",
+  "body_bytes": 284,
+  "body_sha256": "8c02ca81a8e954a91bf0268b456bdae3a476b0004ffc1eefb445631fb207064d"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "350",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:18:06 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "12dfa30fce7348e5a3eb12742628f658",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model moss-balanced-handoff is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "12dfa30fce7348e5a3eb12742628f658"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1150.61,
+  "t_total_ms": 1150.99,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.62
+ },
+ "est_cost_usd": null,
+ "error": null
+}

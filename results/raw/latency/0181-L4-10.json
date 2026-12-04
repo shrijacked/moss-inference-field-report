@@ -1,0 +1,196 @@
+{
+ "label": "L4-10",
+ "phase": "latency",
+ "ts": "2026-12-04T10:07:31.370+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"How many tasks can a Moss project have queued at once?\", \"stream\": true}",
+  "body_bytes": 217,
+  "body_sha256": "a56216464cef270d391645782ce80917b0af382074d8d8c79765a974bf0f480a"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 10:07:30 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "68",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "a056a870f671479a98058769c142abdf",
+   "x-moss-retrieve-ms": "10.2",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399482",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_a056a870f671479a98058769c142abdf",
+   "object": "response",
+   "created_at": 1796378850,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_a056a870f671479a98058769c142abdf_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "A Moss project can have 20 tasks queued at once; adding one more returns a `429` error with code `too_many_queued_tasks`.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 887,
+    "input_tokens": 853,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 34,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "A Moss project can have 20 tasks queued at once; adding one more returns a `429` error with code `too_many_queued_tasks`.",
+ "events": [
+  {
+   "t_ms": 1387.93,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 1387.98,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 1388.08,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 1388.09,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 1388.1,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1388.15,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1388.2,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1388.26,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1388.29,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1388.44,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1393.82,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1409.03,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1424.59,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1439.35,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1452.09,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1468.29,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1482.64,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1610.3,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 1610.4,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 1610.42,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 1610.44,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 1387.74,
+  "t_first_event_ms": 1387.93,
+  "t_first_delta_ms": 1388.1,
+  "t_total_ms": 1610.97,
+  "new_connection": true,
+  "tcp_connect_ms": 19.79,
+  "tls_ms": 23.7,
+  "t_request_sent_ms": 47.52
+ },
+ "est_cost_usd": 0.00058971,
+ "error": null
+}

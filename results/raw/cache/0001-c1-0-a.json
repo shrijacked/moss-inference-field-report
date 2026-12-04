@@ -1,0 +1,145 @@
+{
+ "label": "c1-0-a",
+ "phase": "cache",
+ "ts": "2026-12-04T10:08:36.915+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"Reply with the single word: ok. (c1 3e4bb4b8)\", \"stream\": true}",
+  "body_bytes": 208,
+  "body_sha256": "463091f2ff608ba66893f7ba794e4e304edeb37c714c0939fd84feb6866e0727"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 10:08:35 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "ecb330a0b06f418da91fb53fbbabf0a2",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399876",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_ecb330a0b06f418da91fb53fbbabf0a2",
+   "object": "response",
+   "created_at": 1796378916,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_ecb330a0b06f418da91fb53fbbabf0a2_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "ok",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 144,
+    "input_tokens": 142,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 2,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "ok",
+ "events": [
+  {
+   "t_ms": 1313.06,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 1313.14,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 1313.44,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 1313.46,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 1313.47,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 1335.18,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 1335.25,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 1335.27,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 1335.28,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 1312.7,
+  "t_first_event_ms": 1313.06,
+  "t_first_delta_ms": 1313.47,
+  "t_total_ms": 1336.27,
+  "new_connection": true,
+  "tcp_connect_ms": 60.55,
+  "tls_ms": 17.88,
+  "t_request_sent_ms": 78.93
+ },
+ "est_cost_usd": 0.000539,
+ "error": null
+}

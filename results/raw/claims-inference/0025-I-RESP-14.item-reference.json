@@ -1,0 +1,52 @@
+{
+ "label": "I-RESP-14.item-reference",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:38.960+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"input\": [{\"type\": \"item_reference\", \"id\": \"msg_123\"}]}",
+  "body_bytes": 84,
+  "body_sha256": "ee638d662d6203625d05754719aebffe1132baebc893c00e47e0c1eb30d1d33d"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "182",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 09:17:37 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "1",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "22e0ef0df2ec471084ec835d1eb46bab",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "input[0] of type item_reference is not supported",
+    "type": "invalid_request_error",
+    "code": "unsupported_parameter",
+    "request_id": "22e0ef0df2ec471084ec835d1eb46bab"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 316.94,
+  "t_total_ms": 317.2,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.74
+ },
+ "est_cost_usd": null,
+ "error": null
+}

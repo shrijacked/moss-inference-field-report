@@ -1,0 +1,49 @@
+{
+ "label": "T-GET-01.s1",
+ "phase": "claims-tasks",
+ "ts": "2026-12-04T10:16:33.382+00:00",
+ "request": {
+  "method": "GET",
+  "path": "/v1/tasks/task_00000000000000000000000000000000",
+  "auth_mode": "valid",
+  "headers": {
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "",
+  "body_bytes": 0,
+  "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "content-length": "158",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:16:32 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "3a78366da68f45bfa864f667b5bd3f0b",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "No task with this id in this project",
+    "type": "not_found_error",
+    "code": "not_found_error",
+    "request_id": "3a78366da68f45bfa864f667b5bd3f0b"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 650.85,
+  "t_total_ms": 650.97,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.93
+ },
+ "est_cost_usd": null,
+ "error": null
+}

@@ -1,0 +1,109 @@
+{
+ "label": "L5-22",
+ "phase": "latency",
+ "ts": "2026-12-04T10:08:06.619+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"How many tasks can a Moss project have queued at once?\"}",
+  "body_bytes": 201,
+  "body_sha256": "edc366e0caa08fbe1581a4d3da55c41faa6582415510e1d77133c4b7734cc952"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "923",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:08:05 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "144",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "10a73250c5cf4a33af6452db8b258baf",
+   "x-moss-retrieve-ms": "10.5",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399495",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_10a73250c5cf4a33af6452db8b258baf",
+   "object": "response",
+   "created_at": 1796378886,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_10a73250c5cf4a33af6452db8b258baf_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "A Moss project can have 20 tasks queued at once.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 867,
+    "input_tokens": 853,
+    "input_tokens_details": {
+     "cached_tokens": 832
+    },
+    "output_tokens": 14,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "A Moss project can have 20 tasks queued at once.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 537.48,
+  "t_total_ms": 537.89,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 1.06
+ },
+ "est_cost_usd": 0.00055471,
+ "error": null
+}

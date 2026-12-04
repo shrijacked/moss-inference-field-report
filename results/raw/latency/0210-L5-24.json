@@ -1,0 +1,109 @@
+{
+ "label": "L5-24",
+ "phase": "latency",
+ "ts": "2026-12-04T10:08:09.037+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"How many indexes can one Moss Inference request search at most?\"}",
+  "body_bytes": 210,
+  "body_sha256": "9837732cb163b3d97827c45afa4c16c21c3c23cc8991f5b5ce5a938490fe21e3"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-length": "955",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:08:07 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "164",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "5016d9cbe11f4f089c0c0471a58ad9c0",
+   "x-moss-retrieve-ms": "10.7",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399498",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "id": "resp_5016d9cbe11f4f089c0c0471a58ad9c0",
+   "object": "response",
+   "created_at": 1796378888,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_5016d9cbe11f4f089c0c0471a58ad9c0_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "I do not know the maximum number of indexes one Moss Inference request can search.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 766,
+    "input_tokens": 748,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 18,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "I do not know the maximum number of indexes one Moss Inference request can search.",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 472.64,
+  "t_total_ms": 472.91,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.71
+ },
+ "est_cost_usd": 0.0007185,
+ "error": null
+}

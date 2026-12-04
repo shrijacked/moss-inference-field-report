@@ -1,0 +1,103 @@
+{
+ "label": "I-STRM-03.s1",
+ "phase": "claims-inference",
+ "ts": "2026-12-04T09:17:41.370+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/chat/completions",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"stream\": true, \"max_tokens\": 64, \"messages\": [{\"role\": \"user\", \"content\": \"Count from one to five in words.\"}]}",
+  "body_bytes": 141,
+  "body_sha256": "0030d763839ebcbd9be46b3b96937e95eb24d8365638ec3d0ba67f985b760671"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:17:39 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "7c9087521acf4403a0fa9f6d0c87fa7c",
+   "x-moss-retrieve-ms": "0.0",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2399903",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "1s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "object": "chat.completion.stream",
+   "model": "moss/fastlane-1",
+   "last_chunk_choices_len": 0,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 94,
+    "completion_tokens": 11,
+    "total_tokens": 105,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "One, two, three, four, five.",
+ "events": [
+  {
+   "t_ms": 382.13,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 382.17,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 390.66,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 405.28,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 419.94,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 684.05,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 684.1,
+   "type": "chat.completion.chunk"
+  },
+  {
+   "t_ms": 684.12,
+   "type": "[DONE]"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 381.84,
+  "t_first_event_ms": 382.13,
+  "t_first_delta_ms": 382.17,
+  "t_total_ms": 684.36,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.75
+ },
+ "est_cost_usd": 0.00054275,
+ "error": null
+}

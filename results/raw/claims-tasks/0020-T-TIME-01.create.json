@@ -1,0 +1,51 @@
+{
+ "label": "T-TIME-01.create",
+ "phase": "claims-tasks",
+ "ts": "2026-12-04T10:17:27.396+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/tasks",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "idempotency-key": "fr-d3208b01c7-time"
+  },
+  "body": "{\"goal\": \"Open every page of this catalog, one after another, using the Next link, until there is no Next link. Then report the total number of pages.\", \"environment\": {\"type\": \"browser\", \"start_url\": \"https://shrijacked.github.io/moss-inference-field-report/g8-trap.html\"}, \"model\": \"moss-fast\", \"limits\": {\"max_runtime_seconds\": 60, \"max_cost_usd\": 0.15}}",
+  "body_bytes": 357,
+  "body_sha256": "eae6571d8308130aed73aeec25f1cb82b65d789e6d0a8245312a611b78bdc324"
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "content-length": "338",
+   "content-type": "application/json",
+   "date": "Fri, 04 Dec 2026 10:17:26 GMT",
+   "server": "uvicorn",
+   "vary": "Origin",
+   "via": "1.1 Caddy, 1.1 google",
+   "x-moss-request-id": "d0309a3d3e7941b78772744f2de8c5d7",
+   "alt-svc": "clear"
+  },
+  "body": {
+   "error": {
+    "message": "Model moss-fast is not turned on for this organization. Vendor models on Moss's key are paid from credit you top up, or need a paid plan; free credit covers Moss models only. Add credits in Settings > Billing",
+    "type": "invalid_request_error",
+    "code": "model_not_enabled",
+    "request_id": "d0309a3d3e7941b78772744f2de8c5d7"
+   }
+  }
+ },
+ "output_text": "",
+ "events": [],
+ "timings": {
+  "t_headers_ms": 1357.48,
+  "t_total_ms": 1357.72,
+  "new_connection": true,
+  "tcp_connect_ms": 15.82,
+  "tls_ms": 17.95,
+  "t_request_sent_ms": 34.34
+ },
+ "est_cost_usd": null,
+ "error": null
+}

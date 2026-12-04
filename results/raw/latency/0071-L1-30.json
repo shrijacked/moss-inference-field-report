@@ -1,0 +1,168 @@
+{
+ "label": "L1-30",
+ "phase": "latency",
+ "ts": "2026-12-04T09:23:23.746+00:00",
+ "request": {
+  "method": "POST",
+  "path": "/v1/responses",
+  "auth_mode": "valid",
+  "headers": {
+   "content-type": "application/json",
+   "authorization": "Bearer <redacted:valid>",
+   "x-moss-cache": "off",
+   "x-moss-indexes": "fieldreport"
+  },
+  "body": "{\"model\": \"moss/fastlane-1\", \"max_output_tokens\": 48, \"instructions\": \"Answer in one short sentence, from the provided context only.\", \"input\": \"What is the largest allowed top_k for the moss_search tool?\", \"stream\": true}",
+  "body_bytes": 222,
+  "body_sha256": "3f1e0cfdbed639a2fe110298055105591021dccb9bfc7e129998a4977c58fa76"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/event-stream; charset=utf-8",
+   "date": "Fri, 04 Dec 2026 09:23:22 GMT",
+   "server": "uvicorn",
+   "vary": "Origin, Origin",
+   "via": "1.1 Caddy,1.1 Caddy,1.1 Caddy, 1.1 google",
+   "x-envoy-upstream-service-time": "98",
+   "x-moss-box": "gbb9c26",
+   "x-moss-request-id": "575448629fae4d17b017a7f694ed7157",
+   "x-moss-retrieve-ms": "27.5",
+   "x-ratelimit-limit-requests": "300",
+   "x-ratelimit-limit-tokens": "2400000",
+   "x-ratelimit-remaining-requests": "9",
+   "x-ratelimit-remaining-tokens": "2400000",
+   "x-ratelimit-reset-requests": "1s",
+   "x-ratelimit-reset-tokens": "0s",
+   "alt-svc": "clear",
+   "transfer-encoding": "chunked"
+  },
+  "body": {
+   "id": "resp_575448629fae4d17b017a7f694ed7157",
+   "object": "response",
+   "created_at": 1796376203,
+   "status": "completed",
+   "error": null,
+   "incomplete_details": null,
+   "model": "moss/fastlane-1",
+   "instructions": "Answer in one short sentence, from the provided context only.",
+   "max_output_tokens": 48,
+   "metadata": {},
+   "parallel_tool_calls": true,
+   "previous_response_id": null,
+   "reasoning": {
+    "effort": null,
+    "summary": null
+   },
+   "store": false,
+   "temperature": null,
+   "text": {
+    "format": {
+     "type": "text"
+    }
+   },
+   "tool_choice": "auto",
+   "tools": [],
+   "top_p": null,
+   "truncation": "disabled",
+   "user": null,
+   "output": [
+    {
+     "id": "msg_575448629fae4d17b017a7f694ed7157_0",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "The largest allowed top_k for the moss_search tool is 20.",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "total_tokens": 805,
+    "input_tokens": 789,
+    "input_tokens_details": {
+     "cached_tokens": 0
+    },
+    "output_tokens": 16,
+    "output_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ },
+ "output_text": "The largest allowed top_k for the moss_search tool is 20.",
+ "events": [
+  {
+   "t_ms": 436.94,
+   "type": "response.created"
+  },
+  {
+   "t_ms": 437.0,
+   "type": "response.in_progress"
+  },
+  {
+   "t_ms": 437.16,
+   "type": "response.output_item.added"
+  },
+  {
+   "t_ms": 437.17,
+   "type": "response.content_part.added"
+  },
+  {
+   "t_ms": 437.18,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 447.99,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 463.34,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 477.25,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 491.87,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 507.25,
+   "type": "response.output_text.delta"
+  },
+  {
+   "t_ms": 507.34,
+   "type": "response.output_text.done"
+  },
+  {
+   "t_ms": 507.35,
+   "type": "response.content_part.done"
+  },
+  {
+   "t_ms": 507.36,
+   "type": "response.output_item.done"
+  },
+  {
+   "t_ms": 507.38,
+   "type": "response.completed"
+  }
+ ],
+ "timings": {
+  "t_headers_ms": 436.62,
+  "t_first_event_ms": 436.94,
+  "t_first_delta_ms": 437.18,
+  "t_total_ms": 516.09,
+  "new_connection": false,
+  "tcp_connect_ms": null,
+  "tls_ms": null,
+  "t_request_sent_ms": 0.76
+ },
+ "est_cost_usd": 0.00072525,
+ "error": null
+}
