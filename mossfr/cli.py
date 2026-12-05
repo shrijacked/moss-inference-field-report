@@ -65,9 +65,9 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
     if probe.status == 404:
         report(True, "credentials accepted and Tasks reachable (unknown task id -> 404)")
     elif probe.status == 403:
-        report(False, f"credentials accepted but Tasks refused: {code}. STOP: see PLAN.md, stop condition S3.")
+        report(False, f"credentials accepted but Tasks refused: {code}. Tasks is not enabled on this project.")
     elif probe.status == 401:
-        report(False, "credentials rejected (401). STOP: see PLAN.md, stop condition S1.")
+        report(False, "credentials rejected (401). Check MOSS_PROJECT_ID and MOSS_PROJECT_KEY in .env.")
     else:
         report(False, f"unexpected reply to the auth probe: {probe.status} {code} {probe.error or ''}")
     print(f"spent so far (estimate): ${http.ledger.spent():.4f} of ${GLOBAL_CAP_USD:.2f}")
@@ -139,7 +139,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
         print("SECRET FOUND IN  " + hit)
     history = scan_git_history(ROOT, secrets) if args.history else False
     if history:
-        print("SECRET FOUND IN GIT HISTORY. STOP: do not push. See PLAN.md, stop condition S5.")
+        print("SECRET FOUND IN GIT HISTORY. Do not push. Revoke the key and rewrite the repo before any push.")
     print("scan clean" if not hits and not history else "scan FAILED")
     return 1 if hits or history else 0
 

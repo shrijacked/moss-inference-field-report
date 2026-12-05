@@ -96,9 +96,17 @@ Six predictions had no experiment, because no task was allowed to start.
 4. Make I-RETR-05 a 403, or change the sentence that says 403. Today it is 400 `index_not_found`.
 5. Put `code` on the 401 row of the errors table, and document `GET /v1/tasks`.
 
+## Portal
+
+Looked at on Dec 5. Home lists `fieldreport` at 192 documents, which matches the build. The setup list is 3 of 5: choose a model and write a system prompt are still open after the API calls. "Build an agent" says coming soon, while Tasks is already a page in the sidebar.
+
+Analytics is the page that shows this work: 379 requests, first token 58 ms, end-to-end p50 150 ms and p95 208 ms, 186 retrievals, spend $0.14, success 99.7%. The Usage page for the same dates has 0 rows. Logs & Traces was still on "Loading requests" when the screen was captured. Configure pastes the project id into the sample and leaves the key as the placeholder text. Models unlocks `moss/fastlane-1` only. Every other row says top up to unlock. `moss-fast`, `moss-balanced` and `moss-advanced` are not on that list. The Tasks page is an empty table, 0 rows, with a New task button. That matches the API: no create was accepted, so the gym pages were never opened by their browser.
+
+The portal's 58 ms first token is not the client's 413.7 ms. The portal's $0.14 is not the harness estimate of $0.2108. The portal's 379 requests are not the harness's 487 calls. The calls include model lists, refused requests and task creates. The portal does not say which clock or which calls it kept.
+
 ## Not tested
 
-The gym pages were not opened by a Moss browser. Cancel latency, the $0.01 budget cap, tool traces, and the poison-instruction case did not run. Latency is one client location. The reply-cache sample for hits is 10 pairs. Costs above are estimates from token counts in the harness, not the Billing page. The portal screens were not clicked. The starting balance used in `results/portal_start.json` is the $10 in the email, not a number read off the Billing page.
+The gym pages were not opened by a Moss browser. Cancel latency, the $0.01 budget cap, tool traces, and the poison-instruction case did not run. Latency is one client location. The reply-cache sample for hits is 10 pairs. The starting balance in `results/portal_start.json` is the $10 in the email. Billing itself was not opened. Analytics is the spend figure from the product.
 
 ## Spend
 

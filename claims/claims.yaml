@@ -2,7 +2,7 @@
 #
 # RULES
 #  - This file is frozen by the git tag `prereg-v1`. After the tag, NEVER edit an `expect`,
-#    a `quote` or a `request` to make a claim pass. A mismatch is a finding (see PLAN.md, section 9).
+#    a `quote` or a `request` to make a claim pass. A mismatch is a finding. Record it. Do not edit the claim to fit.
 #  - Every `quote` is verbatim from the docs snapshot (.research/llms-full.txt). `lint-claims` checks it.
 #  - kind: claim  = the docs state it, with a quote.   kind: probe = the docs are silent; we record what happens.
 #  - cost: free   = should be refused before any model runs.  cheap = a real call of a fraction of a cent.

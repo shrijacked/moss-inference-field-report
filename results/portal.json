@@ -1,0 +1,26 @@
+{
+  "facts": {
+    "analytics_requests": 379,
+    "analytics_first_token_ms": 58,
+    "analytics_spend_usd": 0.14,
+    "analytics_success_pct": 99.7,
+    "analytics_e2e_p50_ms": 150,
+    "analytics_e2e_p95_ms": 208,
+    "analytics_retrievals": 186,
+    "analytics_throughput_tps": 193,
+    "checklist_done": 3,
+    "checklist_total": 5,
+    "fieldreport_docs_shown": 192,
+    "usage_page_rows": 0,
+    "tasks_rows": 0
+  },
+  "notes": {
+    "seen_at": "2026-12-05T03:28:00+05:30",
+    "analytics_tokens_label": "177K",
+    "usage_page": "no trend and no charge rows, same dates as Analytics",
+    "logs_page": "still on Loading requests when the screen was captured",
+    "models": "moss/fastlane-1 is unlocked. Every other listed model says Top up to unlock. moss-fast, moss-balanced and moss-advanced are not on the list.",
+    "configure": "the sample export fills the project id and leaves the key as the placeholder your project key",
+    "tasks_page": "empty table and a New task button"
+  }
+}

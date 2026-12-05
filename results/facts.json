@@ -304,6 +304,21 @@
    "written": 0
   }
  },
+ "portal": {
+  "analytics_e2e_p50_ms": 150,
+  "analytics_e2e_p95_ms": 208,
+  "analytics_first_token_ms": 58,
+  "analytics_requests": 379,
+  "analytics_retrievals": 186,
+  "analytics_spend_usd": 0.14,
+  "analytics_success_pct": 99.7,
+  "analytics_throughput_tps": 193,
+  "checklist_done": 3,
+  "checklist_total": 5,
+  "fieldreport_docs_shown": 192,
+  "tasks_rows": 0,
+  "usage_page_rows": 0
+ },
  "portal_start": {
   "start_balance_usd": 10.0
  },

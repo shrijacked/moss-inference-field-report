@@ -1,7 +1,7 @@
 # Tasks gym: one obstacle per task, with the right answer known in advance.
 # This file is NOT served by GitHub Pages (only docs/ is). It is frozen by the tag `prereg-v1`.
 #
-# The gym runner (PLAN.md, phase 9) creates each task with:
+# The gym runner (scripts/gym.py) creates each task with:
 #   model: the tier being run (moss-fast first), effort: medium,
 #   environment: {type: browser, start_url: <MOSSFR_GYM> + path},
 #   Idempotency-Key: fr-<RUN>-<id>-<model>,

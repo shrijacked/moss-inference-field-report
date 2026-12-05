@@ -207,9 +207,7 @@ def main() -> None:
         "client": "httpx",
         "location_note": "India, residential or campus network, city not confirmed",
     }
-    # context has strings. Plan says facts hold numbers and strings go in notes.
-    # The plan explicitly puts context inside facts with location_note as a string.
-    # Keep it: the plan's schema for this file includes that string.
+    # context includes the client location note. The rest of facts is numeric.
     http.close()
     Path("results/latency.json").write_text(
         json.dumps({"facts": facts, "rows": rows}, indent=1) + "\n", encoding="utf-8"

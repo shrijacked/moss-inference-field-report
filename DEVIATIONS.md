@@ -1,6 +1,6 @@
 # Deviations
 
-Fixes to frozen files, and places where the run could not follow the plan's timeline.
+Fixes to frozen files, and places where the run order differed from the write-up.
 
 ## Pre-tag authenticated probe
 

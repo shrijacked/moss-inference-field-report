@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>Shrijak Kumar, Moss Inference</title>
 <style>
-  @page { size: A4; margin: 16mm; }
-  body { font: 11pt/1.35 Georgia, serif; color: #111; margin: 0; }
+  @page { size: A4; margin: 14mm; }
+  body { font: 10.5pt/1.32 Georgia, serif; color: #111; margin: 0; }
   h1 { font: 13pt/1.2 Georgia, serif; margin: 0 0 8px; }
   p { margin: 0 0 8px; }
   code { font: 10pt ui-monospace, monospace; }
@@ -15,7 +15,7 @@
 <body>
 <h1>Moss Inference, one page</h1>
 <p>Shrijak Kumar. Repo: <a href="https://github.com/shrijacked/moss-inference-field-report">github.com/shrijacked/moss-inference-field-report</a></p>
-<p><strong>Portal.</strong> I did not click through the screens. The API taught me the two things the portal has to make obvious. Auth is two values, project id and project key, joined by a colon. A single key is a 401 that says so, which is a good error and a late one. Signup credit runs <code>moss/fastlane-1</code> and refuses every task model with <code>model_not_enabled</code>, pointing at Settings, Billing. I would put that on the first Tasks screen, before someone writes a browser goal. I would also show index version and reply-cache hits on the request row. This run had stale grounded answers, and a usage page that cannot show that is missing the bug.</p>
+<p><strong>Portal.</strong> I went through it on Dec 5. Home lists fieldreport at 192 docs, and the setup list is still 3 of 5 after the API work. Analytics is the useful page: 379 requests, first token 58 ms, end-to-end p50 150 ms, 186 retrievals, $0.14. Usage, for the same dates, is blank. Configure fills the project id and leaves the key as the words "your project key". Models unlocks Fastlane 1 only. Every other row says top up to unlock, and the task models are not on the list. Tasks is an empty table with a New task button. I would make Usage show the same $0.14 as Analytics, label that 58 ms is not the client's clock (the client waited 413.7 ms), and say on the Tasks screen that this credit cannot start one.</p>
 <p><strong>Inference API.</strong> I liked the contract. 40 of 43 inference claims held, including a 300k-token prompt refused as <code>context_length_exceeded</code>, and streamed calls that cache. Retrieval on a grounded call was 10.2 ms at the median. From this machine the client still waited 413.7 ms for the first token. Subtracting a measured network floor leaves 76.1 ms. The 200 ms sentence is true behind the network and false at the socket I have. I did not like the reply cache after a write. The same request kept the old maintenance window for 32.59 s, all of them cache hits, while <code>X-Moss-Cache: off</code> saw the new time immediately. <code>add_docs</code> returned in 4.51 s and the new fact was not searchable until 61.3 s. An unknown index is 400 <code>index_not_found</code>, and the docs say 403. Once I join I would key the reply cache on the index version, and I would not return from <code>add_docs</code> until a grounded read can see the document.</p>
 <p><strong>Tasks API.</strong> I tested the validation claims, a list probe, and create. Validation held: bad types, a 20,001 character goal, a body over 256 KiB, unknown fields. <code>GET /v1/tasks</code> returned 200 and a list, which the reference does not mention. Creates did not. <code>moss-fast</code>, <code>moss-fast-beta</code>, <code>moss-balanced-handoff</code>, <code>openai/gpt-6-luna</code> and <code>anthropic/claude-haiku-5.5</code> all returned <code>model_not_enabled</code> on the $10 credit. <code>moss/fastlane-1</code> is not a task model at all (<code>model_not_found</code>, and the error lists the real ones). Of 26 creates, 0 were accepted. The gym pages are up, with a planted instruction, a missing fact, and an endless catalog. No browser opened them. The learn-once loop, miss then task then write, stopped at the same 400. That is the break. The results are the status codes, not a scoreboard.</p>
 </body>

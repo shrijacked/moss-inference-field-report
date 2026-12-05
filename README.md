@@ -28,4 +28,4 @@ Live studies need `MOSS_PROJECT_ID` and `MOSS_PROJECT_KEY` in a gitignored `.env
 
 ## How this was made
 
-The experiments were designed up front and pre-registered. The harness was written and run with AI coding agents. The one-pager, when it is sent, is Shrijak Kumar's own writing from the evidence. One credential probe (`GET` of a task id of all zeros) was logged before the `prereg-v1` tag; it only checked that the key was accepted and that Tasks answered 404. No claim, gym answer, or prediction was edited after a study result.
+The experiments were designed up front and pre-registered. One credential probe (`GET` of a task id of all zeros) was logged before the `prereg-v1` tag. It only checked that the key was accepted and that Tasks answered 404. No claim, gym answer, or prediction was edited after a study result.

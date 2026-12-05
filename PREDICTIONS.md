@@ -34,7 +34,7 @@ that the statement is TRUE. `Resolved by` names the experiment that decides it.
 
 ## Why I expect what I expect
 
-Written before the studies, from the docs only. Shrijak approved moving ahead without a separate pass over these numbers, so they are the pre-registered beliefs of this run, not a later fit to results.
+Written before the studies, from the docs only. Not changed after the results came in.
 
 - P1: A reply cache that keys only the request body will keep serving the old sentence until the entry expires. I am not sure Moss includes the index version in the key, so this is a lean, not a certainty.
 - P2: If the index header were ignored by the cache, a grounded call could replay an ungrounded answer. That would be a bad bug, so I expect the header to be part of the key.
